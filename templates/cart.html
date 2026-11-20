@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+{% block title %}Giỏ hàng - Tiệm Hoa Nhóm 18{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Giỏ hàng của bạn</h2>
+
+{% if items %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Hoa</th>
+            <th>Đơn giá</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for it in items %}
+        <tr>
+            <td class="cell-product">
+                <img src="{{ it.product['image_url'] }}" alt="{{ it.product['name'] }}"
+                     onerror="this.onerror=null; this.src='{{ url_for('static', filename='placeholder.svg') }}';">
+                <span>{{ it.product['name'] }}</span>
+            </td>
+            <td>{{ it.product['price'] | vnd }}</td>
+            <td>
+                <form action="{{ url_for('update_cart', product_id=it.product['id']) }}" method="POST" style="display: flex; gap: 5px; align-items: center;">
+                    <input type="number" name="quantity" value="{{ it.quantity }}" min="1" style="width: 60px; text-align: center;">
+                    <button type="submit" class="btn btn-info btn-sm">Cập nhật</button>
+                </form>
+            </td>
+            <td>{{ it.subtotal | vnd }}</td>
+            <td>
+                <form method="post" action="{{ url_for('remove_from_cart', product_id=it.product['id']) }}">
+                    <button type="submit" class="btn btn-danger">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="cart-total">
+    <p>Tổng tiền: <strong>{{ total | vnd }}</strong></p>
+    <a class="btn" href="{{ url_for('checkout') }}">Tiến hành đặt hàng</a>
+</div>
+{% else %}
+<p class="empty">Giỏ hàng đang trống. <a href="{{ url_for('index') }}">Tiếp tục mua sắm</a></p>
+{% endif %}
+{% endblock %}

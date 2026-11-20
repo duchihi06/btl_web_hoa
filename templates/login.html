@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}Đăng nhập - Tiệm Hoa Nhóm 18{% endblock %}
+
+{% block content %}
+<div class="form-box">
+    <h2>Đăng nhập</h2>
+    <form method="post">
+        <label>Tên đăng nhập</label>
+        <input type="text" name="username" required autofocus>
+
+        <label>Mật khẩu</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="btn">Đăng nhập</button>
+    </form>
+    <p class="note">Chưa có tài khoản? <a href="{{ url_for('register') }}">Đăng ký ngay</a></p>
+</div>
+{% endblock %}

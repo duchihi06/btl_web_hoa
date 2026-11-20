@@ -1,0 +1,774 @@
+================================================================================
+PHẦN 1: KẾT QUẢ THỰC THI UNIT TEST (pytest -v)
+================================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- D:\KTPM\btl_web_hoa\btl_web_hoa\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\KTPM\btl_web_hoa\btl_web_hoa
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 21 items
+
+tests/test_checkout.py::test_tc01_cart_empty_redirect_to_cart PASSED     [  4%]
+tests/test_checkout.py::test_tc02_get_checkout_page_with_items PASSED    [  9%]
+tests/test_checkout.py::test_tc03_post_empty_receiver_shows_error PASSED [ 14%]
+tests/test_checkout.py::test_tc04_post_receiver_whitespace_only_shows_error PASSED [ 19%]
+tests/test_checkout.py::test_tc05_post_empty_phone_shows_error PASSED    [ 23%]
+tests/test_checkout.py::test_tc06_post_phone_whitespace_only_shows_error PASSED [ 28%]
+tests/test_checkout.py::test_tc07_post_empty_address_shows_error PASSED  [ 33%]
+tests/test_checkout.py::test_tc08_post_valid_checkout_success PASSED     [ 38%]
+tests/test_checkout.py::test_tc09_post_single_char_boundary_success PASSED [ 42%]
+tests/test_checkout.py::test_tc10_post_multiple_items_success PASSED     [ 47%]
+tests/test_checkout.py::test_tc11_bug_phone_contains_letters FAILED      [ 52%]
+tests/test_checkout.py::test_tc12_bug_phone_too_short FAILED             [ 57%]
+tests/test_checkout.py::test_tc13_bug_negative_cart_quantity FAILED      [ 61%]
+tests/test_checkout.py::test_tc14_bug_zero_cart_quantity FAILED          [ 66%]
+tests/test_checkout.py::test_tc15_bug_stored_xss_in_receiver FAILED      [ 71%]
+tests/test_checkout.py::test_tc16_bug_orphan_order_invalid_user FAILED   [ 76%]
+tests/test_checkout.py::test_tc17_unauthenticated_access_redirect_to_login PASSED [ 80%]
+tests/test_checkout.py::test_tc18_cart_with_nonexistent_product_id_redirect_to_cart PASSED [ 85%]
+tests/test_checkout.py::test_checkout_called_outside_request_context_raises_runtime_error PASSED [ 90%]
+tests/test_smoke.py::test_smoke_import_checkout PASSED                   [ 95%]
+tests/test_smoke.py::test_smoke_app_instance PASSED                      [100%]
+
+================================== FAILURES ===================================
+____________________ test_tc11_bug_phone_contains_letters _____________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-14\\test_tc11_bug_phone_contains_l0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc11_bug_phone_contains_letters(client, test_db):
+        """
+        TC ID: TC11 (BUG-01)
+        Nhánh/Đường cơ bản: P6 (bị đi nhầm vào P6 do thiếu validation số điện thoại)
+        Mô tả: SĂN LỖI: Nhập số điện thoại chứa chữ cái ('so_dien_thoai_sai').
+        Đặc tả nghiệp vụ: Hệ thống phải phát hiện số điện thoại không hợp lệ, từ chối tạo đơn và hiển thị thông báo lỗi.
+        Thực tế code hiện tại: Chỉ kiểm tra `not phone`, vì chuỗi có chữ nên hàm vẫn cho đặt hàng thành công (Bug validation).
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": 1}
+    
+        response = client.post("/checkout", data={
+            "receiver": "Lê Văn C",
+            "phone": "so_dien_thoai_sai",
+            "address": "Hà Nội"
+        })
+    
+        # Theo đặc tả nghiệp vụ: không được tạo đơn thành công khi SĐT chứa chữ
+>       assert response.status_code == 200, (
+            "LỖI PHÁT HIỆN (BUG-01): Hệ thống không kiểm tra định dạng số điện thoại, "
+            "vẫn cho phép tạo đơn hàng thành công khi SĐT chứa chữ cái!"
+        )
+E       AssertionError: LỖI PHÁT HIỆN (BUG-01): Hệ thống không kiểm tra định dạng số điện thoại, vẫn cho phép tạo đơn hàng thành công khi SĐT chứa chữ cái!
+E       assert 302 == 200
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+
+tests\test_checkout.py:344: AssertionError
+________________________ test_tc12_bug_phone_too_short ________________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-14\\test_tc12_bug_phone_too_short0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc12_bug_phone_too_short(client, test_db):
+        """
+        TC ID: TC12 (BUG-02)
+        Nhánh/Đường cơ bản: P6 (bị đi nhầm vào P6 do thiếu kiểm tra độ dài số điện thoại)
+        Mô tả: SĂN LỖI: Nhập số điện thoại quá ngắn (chỉ có 3 chữ số '123').
+        Đặc tả nghiệp vụ: Số điện thoại liên lạc giao hoa tại Việt Nam phải có 10 chữ số. Hệ thống phải từ chối SĐT quá ngắn.
+        Thực tế code hiện tại: Không kiểm tra độ dài tối thiểu, cho phép lưu số điện thoại rác vào CSDL.
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": 1}
+    
+        response = client.post("/checkout", data={
+            "receiver": "Lê Văn C",
+            "phone": "123",
+            "address": "Hà Nội"
+        })
+    
+>       assert response.status_code == 200, (
+            "LỖI PHÁT HIỆN (BUG-02): Hệ thống không kiểm tra độ dài số điện thoại, "
+            "cho phép đặt hàng với số điện thoại chỉ có 3 chữ số!"
+        )
+E       AssertionError: LỖI PHÁT HIỆN (BUG-02): Hệ thống không kiểm tra độ dài số điện thoại, cho phép đặt hàng với số điện thoại chỉ có 3 chữ số!
+E       assert 302 == 200
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+
+tests\test_checkout.py:374: AssertionError
+____________________ test_tc13_bug_negative_cart_quantity _____________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-14\\test_tc13_bug_negative_cart_qu0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc13_bug_negative_cart_quantity(client, test_db):
+        """
+        TC ID: TC13 (BUG-03 - LỖI NGHIÊM TRỌNG)
+        Nhánh/Đường cơ bản: P6 (bị lọt qua P6 do get_cart_items không chặn số lượng âm)
+        Mô tả: SĂN LỖI: Giỏ hàng bị cài cắm số lượng âm (cart = {'1': -2}).
+        Đặc tả nghiệp vụ: Số lượng hoa phải > 0, tổng tiền đơn hàng phải > 0. Hệ thống bắt buộc phải từ chối.
+        Thực tế code hiện tại: 'if not items:' thấy danh sách có 1 phần tử nên vẫn cho qua, lưu đơn hàng với tổng tiền âm (-700.000 đ)!
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": -2}
+    
+        client.post("/checkout", data={
+            "receiver": "Kẻ Gian",
+            "phone": "0912345678",
+            "address": "Hà Nội"
+        })
+    
+        conn = sqlite3.connect(test_db)
+        conn.row_factory = sqlite3.Row
+        order = conn.execute("SELECT * FROM orders WHERE receiver = 'Kẻ Gian'").fetchone()
+        conn.close()
+    
+        # Theo đặc tả nghiệp vụ: không được phép tồn tại đơn hàng có tổng tiền âm
+>       assert order is None, (
+            f"LỖI NGHIÊM TRỌNG (BUG-03): Hệ thống cho phép đặt đơn hàng với số lượng âm! "
+            f"Tổng tiền đơn hàng trong DB bị âm: {order['total'] if order else 0} đ"
+        )
+E       AssertionError: LỖI NGHIÊM TRỌNG (BUG-03): Hệ thống cho phép đặt đơn hàng với số lượng âm! Tổng tiền đơn hàng trong DB bị âm: -700000 đ
+E       assert <sqlite3.Row object at 0x0000021EEF3937C0> is None
+
+tests\test_checkout.py:410: AssertionError
+______________________ test_tc14_bug_zero_cart_quantity _______________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-14\\test_tc14_bug_zero_cart_quanti0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc14_bug_zero_cart_quantity(client, test_db):
+        """
+        TC ID: TC14 (BUG-04)
+        Nhánh/Đường cơ bản: P6 (bị lọt qua P6)
+        Mô tả: SĂN LỖI: Giỏ hàng có số lượng bằng 0 (cart = {'1': 0}).
+        Đặc tả nghiệp vụ: Không thể đặt đơn hàng với 0 bó hoa và tổng tiền 0 đồng.
+        Thực tế code hiện tại: Vẫn tạo đơn hàng 0 sản phẩm với total = 0 trong CSDL.
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": 0}
+    
+        client.post("/checkout", data={
+            "receiver": "Khách Test",
+            "phone": "0912345678",
+            "address": "Hà Nội"
+        })
+    
+        conn = sqlite3.connect(test_db)
+        order = conn.execute("SELECT * FROM orders WHERE total = 0").fetchone()
+        conn.close()
+    
+>       assert order is None, (
+            "LỖI PHÁT HIỆN (BUG-04): Hệ thống cho phép tạo đơn hàng với 0 sản phẩm và tổng tiền 0 đồng!"
+        )
+E       AssertionError: LỖI PHÁT HIỆN (BUG-04): Hệ thống cho phép tạo đơn hàng với 0 sản phẩm và tổng tiền 0 đồng!
+E       assert (1, 1, '[{"name": "Hoa hồng đỏ", "quantity": 0, "price": 350000}]', 0, 'Khách Test', '0912345678', ...) is None
+
+tests\test_checkout.py:439: AssertionError
+____________________ test_tc15_bug_stored_xss_in_receiver _____________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-14\\test_tc15_bug_stored_xss_in_re0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc15_bug_stored_xss_in_receiver(client, test_db):
+        """
+        TC ID: TC15 (BUG-05 - LỖ HỔNG AN NINH)
+        Nhánh/Đường cơ bản: P6 (thiếu cơ chế sanitize dữ liệu đầu vào)
+        Mô tả: SĂN LỖ HỔNG: Tấn công Stored XSS qua trường tên người nhận (<script>alert('XSS')</script>).
+        Đặc tả an toàn: Dữ liệu người nhận phải được lọc bỏ hoặc mã hóa an toàn trước khi lưu vào CSDL.
+        Thực tế code hiện tại: Lưu nguyên văn chuỗi script độc hại vào CSDL, gây nguy cơ thực thi mã độc trên trình duyệt Admin.
+        """
+        xss_payload = "<script>alert('XSS')</script>"
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": 1}
+    
+        client.post("/checkout", data={
+            "receiver": xss_payload,
+            "phone": "0912345678",
+            "address": "Hà Nội"
+        })
+    
+        conn = sqlite3.connect(test_db)
+        conn.row_factory = sqlite3.Row
+        order = conn.execute("SELECT * FROM orders WHERE phone = '0912345678'").fetchone()
+        conn.close()
+    
+        assert order is not None
+        # Đặc tả an toàn: trong CSDL không được chứa nguyên văn thẻ <script>
+>       assert "<script>" not in order["receiver"], (
+            "LỖ HỔNG BẢO MẬT (BUG-05): Hệ thống lưu nguyên văn mã XSS vào CSDL mà không qua hàm sanitize!"
+        )
+E       AssertionError: LỖ HỔNG BẢO MẬT (BUG-05): Hệ thống lưu nguyên văn mã XSS vào CSDL mà không qua hàm sanitize!
+E       assert '<script>' not in "<script>ale...S')</script>"
+E         
+E         '<script>' is contained here:
+E           <script>alert('XSS')</script>
+E         ? ++++++++
+
+tests\test_checkout.py:471: AssertionError
+___________________ test_tc16_bug_orphan_order_invalid_user ___________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-14\\test_tc16_bug_orphan_order_inv0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc16_bug_orphan_order_invalid_user(client, test_db):
+        """
+        TC ID: TC16 (BUG-06)
+        Nhánh/Đường cơ bản: P6 (thiếu kiểm tra ràng buộc toàn vẹn khóa ngoại user_id)
+        Mô tả: SĂN LỖI: Session chứa user_id = 999999 (người dùng không tồn tại trong bảng users).
+        Đặc tả toàn vẹn: Đơn hàng bắt buộc phải gắn với một khách hàng có thật. Hệ thống phải từ chối tạo đơn mồ côi.
+        Thực tế code hiện tại: @login_required chỉ kiểm tra 'user_id' in session, checkout() lưu thẳng user_id mồ côi vào orders.
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 999999  # ID không có trong bảng users
+            sess["cart"] = {"1": 1}
+    
+        client.post("/checkout", data={
+            "receiver": "Khách Mồ Côi",
+            "phone": "0912345678",
+            "address": "Hà Nội"
+        })
+    
+        conn = sqlite3.connect(test_db)
+        order = conn.execute("SELECT * FROM orders WHERE user_id = 999999").fetchone()
+        conn.close()
+    
+        # Đặc tả toàn vẹn CSDL: không được phép tạo đơn hàng cho user_id không tồn tại
+>       assert order is None, (
+            "LỖI TOÀN VẸN CSDL (BUG-06): Hệ thống tạo đơn hàng cho user_id không tồn tại trong bảng users!"
+        )
+E       AssertionError: LỖI TOÀN VẸN CSDL (BUG-06): Hệ thống tạo đơn hàng cho user_id không tồn tại trong bảng users!
+E       assert (1, 999999, '[{"name": "Hoa hồng đỏ", "quantity": 1, "price": 350000}]', 350000, 'Khách Mồ Côi', '0912345678', ...) is None
+
+tests\test_checkout.py:500: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_checkout.py::test_tc11_bug_phone_contains_letters - Asserti...
+FAILED tests/test_checkout.py::test_tc12_bug_phone_too_short - AssertionError...
+FAILED tests/test_checkout.py::test_tc13_bug_negative_cart_quantity - Asserti...
+FAILED tests/test_checkout.py::test_tc14_bug_zero_cart_quantity - AssertionEr...
+FAILED tests/test_checkout.py::test_tc15_bug_stored_xss_in_receiver - Asserti...
+FAILED tests/test_checkout.py::test_tc16_bug_orphan_order_invalid_user - Asse...
+======================== 6 failed, 15 passed in 5.54s =========================
+
+================================================================================
+PHẦN 2: KẾT QUẢ ĐO ĐỘ BAO PHỦ MÃ (pytest --cov=app --cov-branch)
+================================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- D:\KTPM\btl_web_hoa\btl_web_hoa\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\KTPM\btl_web_hoa\btl_web_hoa
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 21 items
+
+tests/test_checkout.py::test_tc01_cart_empty_redirect_to_cart PASSED     [  4%]
+tests/test_checkout.py::test_tc02_get_checkout_page_with_items PASSED    [  9%]
+tests/test_checkout.py::test_tc03_post_empty_receiver_shows_error PASSED [ 14%]
+tests/test_checkout.py::test_tc04_post_receiver_whitespace_only_shows_error PASSED [ 19%]
+tests/test_checkout.py::test_tc05_post_empty_phone_shows_error PASSED    [ 23%]
+tests/test_checkout.py::test_tc06_post_phone_whitespace_only_shows_error PASSED [ 28%]
+tests/test_checkout.py::test_tc07_post_empty_address_shows_error PASSED  [ 33%]
+tests/test_checkout.py::test_tc08_post_valid_checkout_success PASSED     [ 38%]
+tests/test_checkout.py::test_tc09_post_single_char_boundary_success PASSED [ 42%]
+tests/test_checkout.py::test_tc10_post_multiple_items_success PASSED     [ 47%]
+tests/test_checkout.py::test_tc11_bug_phone_contains_letters FAILED      [ 52%]
+tests/test_checkout.py::test_tc12_bug_phone_too_short FAILED             [ 57%]
+tests/test_checkout.py::test_tc13_bug_negative_cart_quantity FAILED      [ 61%]
+tests/test_checkout.py::test_tc14_bug_zero_cart_quantity FAILED          [ 66%]
+tests/test_checkout.py::test_tc15_bug_stored_xss_in_receiver FAILED      [ 71%]
+tests/test_checkout.py::test_tc16_bug_orphan_order_invalid_user FAILED   [ 76%]
+tests/test_checkout.py::test_tc17_unauthenticated_access_redirect_to_login PASSED [ 80%]
+tests/test_checkout.py::test_tc18_cart_with_nonexistent_product_id_redirect_to_cart PASSED [ 85%]
+tests/test_checkout.py::test_checkout_called_outside_request_context_raises_runtime_error PASSED [ 90%]
+tests/test_smoke.py::test_smoke_import_checkout PASSED                   [ 95%]
+tests/test_smoke.py::test_smoke_app_instance PASSED                      [100%]
+
+================================== FAILURES ===================================
+____________________ test_tc11_bug_phone_contains_letters _____________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-15\\test_tc11_bug_phone_contains_l0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc11_bug_phone_contains_letters(client, test_db):
+        """
+        TC ID: TC11 (BUG-01)
+        Nhánh/Đường cơ bản: P6 (bị đi nhầm vào P6 do thiếu validation số điện thoại)
+        Mô tả: SĂN LỖI: Nhập số điện thoại chứa chữ cái ('so_dien_thoai_sai').
+        Đặc tả nghiệp vụ: Hệ thống phải phát hiện số điện thoại không hợp lệ, từ chối tạo đơn và hiển thị thông báo lỗi.
+        Thực tế code hiện tại: Chỉ kiểm tra `not phone`, vì chuỗi có chữ nên hàm vẫn cho đặt hàng thành công (Bug validation).
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": 1}
+    
+        response = client.post("/checkout", data={
+            "receiver": "Lê Văn C",
+            "phone": "so_dien_thoai_sai",
+            "address": "Hà Nội"
+        })
+    
+        # Theo đặc tả nghiệp vụ: không được tạo đơn thành công khi SĐT chứa chữ
+>       assert response.status_code == 200, (
+            "LỖI PHÁT HIỆN (BUG-01): Hệ thống không kiểm tra định dạng số điện thoại, "
+            "vẫn cho phép tạo đơn hàng thành công khi SĐT chứa chữ cái!"
+        )
+E       AssertionError: LỖI PHÁT HIỆN (BUG-01): Hệ thống không kiểm tra định dạng số điện thoại, vẫn cho phép tạo đơn hàng thành công khi SĐT chứa chữ cái!
+E       assert 302 == 200
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+
+tests\test_checkout.py:344: AssertionError
+________________________ test_tc12_bug_phone_too_short ________________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-15\\test_tc12_bug_phone_too_short0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc12_bug_phone_too_short(client, test_db):
+        """
+        TC ID: TC12 (BUG-02)
+        Nhánh/Đường cơ bản: P6 (bị đi nhầm vào P6 do thiếu kiểm tra độ dài số điện thoại)
+        Mô tả: SĂN LỖI: Nhập số điện thoại quá ngắn (chỉ có 3 chữ số '123').
+        Đặc tả nghiệp vụ: Số điện thoại liên lạc giao hoa tại Việt Nam phải có 10 chữ số. Hệ thống phải từ chối SĐT quá ngắn.
+        Thực tế code hiện tại: Không kiểm tra độ dài tối thiểu, cho phép lưu số điện thoại rác vào CSDL.
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": 1}
+    
+        response = client.post("/checkout", data={
+            "receiver": "Lê Văn C",
+            "phone": "123",
+            "address": "Hà Nội"
+        })
+    
+>       assert response.status_code == 200, (
+            "LỖI PHÁT HIỆN (BUG-02): Hệ thống không kiểm tra độ dài số điện thoại, "
+            "cho phép đặt hàng với số điện thoại chỉ có 3 chữ số!"
+        )
+E       AssertionError: LỖI PHÁT HIỆN (BUG-02): Hệ thống không kiểm tra độ dài số điện thoại, cho phép đặt hàng với số điện thoại chỉ có 3 chữ số!
+E       assert 302 == 200
+E        +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code
+
+tests\test_checkout.py:374: AssertionError
+____________________ test_tc13_bug_negative_cart_quantity _____________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-15\\test_tc13_bug_negative_cart_qu0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc13_bug_negative_cart_quantity(client, test_db):
+        """
+        TC ID: TC13 (BUG-03 - LỖI NGHIÊM TRỌNG)
+        Nhánh/Đường cơ bản: P6 (bị lọt qua P6 do get_cart_items không chặn số lượng âm)
+        Mô tả: SĂN LỖI: Giỏ hàng bị cài cắm số lượng âm (cart = {'1': -2}).
+        Đặc tả nghiệp vụ: Số lượng hoa phải > 0, tổng tiền đơn hàng phải > 0. Hệ thống bắt buộc phải từ chối.
+        Thực tế code hiện tại: 'if not items:' thấy danh sách có 1 phần tử nên vẫn cho qua, lưu đơn hàng với tổng tiền âm (-700.000 đ)!
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": -2}
+    
+        client.post("/checkout", data={
+            "receiver": "Kẻ Gian",
+            "phone": "0912345678",
+            "address": "Hà Nội"
+        })
+    
+        conn = sqlite3.connect(test_db)
+        conn.row_factory = sqlite3.Row
+        order = conn.execute("SELECT * FROM orders WHERE receiver = 'Kẻ Gian'").fetchone()
+        conn.close()
+    
+        # Theo đặc tả nghiệp vụ: không được phép tồn tại đơn hàng có tổng tiền âm
+>       assert order is None, (
+            f"LỖI NGHIÊM TRỌNG (BUG-03): Hệ thống cho phép đặt đơn hàng với số lượng âm! "
+            f"Tổng tiền đơn hàng trong DB bị âm: {order['total'] if order else 0} đ"
+        )
+E       AssertionError: LỖI NGHIÊM TRỌNG (BUG-03): Hệ thống cho phép đặt đơn hàng với số lượng âm! Tổng tiền đơn hàng trong DB bị âm: -700000 đ
+E       assert <sqlite3.Row object at 0x00000215C8563430> is None
+
+tests\test_checkout.py:410: AssertionError
+______________________ test_tc14_bug_zero_cart_quantity _______________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-15\\test_tc14_bug_zero_cart_quanti0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc14_bug_zero_cart_quantity(client, test_db):
+        """
+        TC ID: TC14 (BUG-04)
+        Nhánh/Đường cơ bản: P6 (bị lọt qua P6)
+        Mô tả: SĂN LỖI: Giỏ hàng có số lượng bằng 0 (cart = {'1': 0}).
+        Đặc tả nghiệp vụ: Không thể đặt đơn hàng với 0 bó hoa và tổng tiền 0 đồng.
+        Thực tế code hiện tại: Vẫn tạo đơn hàng 0 sản phẩm với total = 0 trong CSDL.
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": 0}
+    
+        client.post("/checkout", data={
+            "receiver": "Khách Test",
+            "phone": "0912345678",
+            "address": "Hà Nội"
+        })
+    
+        conn = sqlite3.connect(test_db)
+        order = conn.execute("SELECT * FROM orders WHERE total = 0").fetchone()
+        conn.close()
+    
+>       assert order is None, (
+            "LỖI PHÁT HIỆN (BUG-04): Hệ thống cho phép tạo đơn hàng với 0 sản phẩm và tổng tiền 0 đồng!"
+        )
+E       AssertionError: LỖI PHÁT HIỆN (BUG-04): Hệ thống cho phép tạo đơn hàng với 0 sản phẩm và tổng tiền 0 đồng!
+E       assert (1, 1, '[{"name": "Hoa hồng đỏ", "quantity": 0, "price": 350000}]', 0, 'Khách Test', '0912345678', ...) is None
+
+tests\test_checkout.py:439: AssertionError
+____________________ test_tc15_bug_stored_xss_in_receiver _____________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-15\\test_tc15_bug_stored_xss_in_re0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc15_bug_stored_xss_in_receiver(client, test_db):
+        """
+        TC ID: TC15 (BUG-05 - LỖ HỔNG AN NINH)
+        Nhánh/Đường cơ bản: P6 (thiếu cơ chế sanitize dữ liệu đầu vào)
+        Mô tả: SĂN LỖ HỔNG: Tấn công Stored XSS qua trường tên người nhận (<script>alert('XSS')</script>).
+        Đặc tả an toàn: Dữ liệu người nhận phải được lọc bỏ hoặc mã hóa an toàn trước khi lưu vào CSDL.
+        Thực tế code hiện tại: Lưu nguyên văn chuỗi script độc hại vào CSDL, gây nguy cơ thực thi mã độc trên trình duyệt Admin.
+        """
+        xss_payload = "<script>alert('XSS')</script>"
+        with client.session_transaction() as sess:
+            sess["user_id"] = 1
+            sess["cart"] = {"1": 1}
+    
+        client.post("/checkout", data={
+            "receiver": xss_payload,
+            "phone": "0912345678",
+            "address": "Hà Nội"
+        })
+    
+        conn = sqlite3.connect(test_db)
+        conn.row_factory = sqlite3.Row
+        order = conn.execute("SELECT * FROM orders WHERE phone = '0912345678'").fetchone()
+        conn.close()
+    
+        assert order is not None
+        # Đặc tả an toàn: trong CSDL không được chứa nguyên văn thẻ <script>
+>       assert "<script>" not in order["receiver"], (
+            "LỖ HỔNG BẢO MẬT (BUG-05): Hệ thống lưu nguyên văn mã XSS vào CSDL mà không qua hàm sanitize!"
+        )
+E       AssertionError: LỖ HỔNG BẢO MẬT (BUG-05): Hệ thống lưu nguyên văn mã XSS vào CSDL mà không qua hàm sanitize!
+E       assert '<script>' not in "<script>ale...S')</script>"
+E         
+E         '<script>' is contained here:
+E           <script>alert('XSS')</script>
+E         ? ++++++++
+
+tests\test_checkout.py:471: AssertionError
+___________________ test_tc16_bug_orphan_order_invalid_user ___________________
+
+client = <FlaskClient <Flask 'app'>>
+test_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-15\\test_tc16_bug_orphan_order_inv0\\test_shop.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc16_bug_orphan_order_invalid_user(client, test_db):
+        """
+        TC ID: TC16 (BUG-06)
+        Nhánh/Đường cơ bản: P6 (thiếu kiểm tra ràng buộc toàn vẹn khóa ngoại user_id)
+        Mô tả: SĂN LỖI: Session chứa user_id = 999999 (người dùng không tồn tại trong bảng users).
+        Đặc tả toàn vẹn: Đơn hàng bắt buộc phải gắn với một khách hàng có thật. Hệ thống phải từ chối tạo đơn mồ côi.
+        Thực tế code hiện tại: @login_required chỉ kiểm tra 'user_id' in session, checkout() lưu thẳng user_id mồ côi vào orders.
+        """
+        with client.session_transaction() as sess:
+            sess["user_id"] = 999999  # ID không có trong bảng users
+            sess["cart"] = {"1": 1}
+    
+        client.post("/checkout", data={
+            "receiver": "Khách Mồ Côi",
+            "phone": "0912345678",
+            "address": "Hà Nội"
+        })
+    
+        conn = sqlite3.connect(test_db)
+        order = conn.execute("SELECT * FROM orders WHERE user_id = 999999").fetchone()
+        conn.close()
+    
+        # Đặc tả toàn vẹn CSDL: không được phép tạo đơn hàng cho user_id không tồn tại
+>       assert order is None, (
+            "LỖI TOÀN VẸN CSDL (BUG-06): Hệ thống tạo đơn hàng cho user_id không tồn tại trong bảng users!"
+        )
+E       AssertionError: LỖI TOÀN VẸN CSDL (BUG-06): Hệ thống tạo đơn hàng cho user_id không tồn tại trong bảng users!
+E       assert (1, 999999, '[{"name": "Hoa hồng đỏ", "quantity": 1, "price": 350000}]', 350000, 'Khách Mồ Côi', '0912345678', ...) is None
+
+tests\test_checkout.py:500: AssertionError
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.6-final-0 _______________
+
+Name     Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------
+app.py     283    150     60      3    44%   88->92, 93->96, 136-145, 153-154, 158-180, 184-200, 204-206, 210-220, 224-225, 229-234, 238-254, 288-294, 299-310, 318-328, 337-338, 343-361, 366-394, 399-403, 408-414, 419-424, 427-428
+----------------------------------------------------
+TOTAL      283    150     60      3    44%
+Coverage HTML written to dir docs/tx1/htmlcov
+Coverage JSON written to file docs/tx1/final/coverage.json
+=========================== short test summary info ===========================
+FAILED tests/test_checkout.py::test_tc11_bug_phone_contains_letters - Asserti...
+FAILED tests/test_checkout.py::test_tc12_bug_phone_too_short - AssertionError...
+FAILED tests/test_checkout.py::test_tc13_bug_negative_cart_quantity - Asserti...
+FAILED tests/test_checkout.py::test_tc14_bug_zero_cart_quantity - AssertionEr...
+FAILED tests/test_checkout.py::test_tc15_bug_stored_xss_in_receiver - Asserti...
+FAILED tests/test_checkout.py::test_tc16_bug_orphan_order_invalid_user - Asse...
+======================== 6 failed, 15 passed in 5.88s =========================
+
+================================================================================
+PHẦN 3: KẾT QUẢ KIỂM THỬ TỰ ĐỘNG TRÊN TRÌNH DUYỆT CHROME (tests_browser)
+================================================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- D:\KTPM\btl_web_hoa\btl_web_hoa\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\KTPM\btl_web_hoa\btl_web_hoa
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 18 items
+
+tests_browser/test_checkout_browser.py::test_tc01_cart_empty_redirect_to_cart PASSED [  5%]
+tests_browser/test_checkout_browser.py::test_tc02_get_checkout_page_with_items PASSED [ 11%]
+tests_browser/test_checkout_browser.py::test_tc03_post_empty_receiver_shows_error PASSED [ 16%]
+tests_browser/test_checkout_browser.py::test_tc04_post_receiver_whitespace_only_shows_error PASSED [ 22%]
+tests_browser/test_checkout_browser.py::test_tc05_post_empty_phone_shows_error PASSED [ 27%]
+tests_browser/test_checkout_browser.py::test_tc06_post_phone_whitespace_only_shows_error PASSED [ 33%]
+tests_browser/test_checkout_browser.py::test_tc07_post_empty_address_shows_error PASSED [ 38%]
+tests_browser/test_checkout_browser.py::test_tc08_post_valid_checkout_success PASSED [ 44%]
+tests_browser/test_checkout_browser.py::test_tc09_post_single_char_boundary_success PASSED [ 50%]
+tests_browser/test_checkout_browser.py::test_tc10_post_multiple_items_success PASSED [ 55%]
+tests_browser/test_checkout_browser.py::test_tc11_bug_phone_contains_letters FAILED [ 61%]
+tests_browser/test_checkout_browser.py::test_tc12_bug_phone_too_short FAILED [ 66%]
+tests_browser/test_checkout_browser.py::test_tc13_bug_negative_cart_quantity FAILED [ 72%]
+tests_browser/test_checkout_browser.py::test_tc14_bug_zero_cart_quantity FAILED [ 77%]
+tests_browser/test_checkout_browser.py::test_tc15_bug_stored_xss_in_receiver FAILED [ 83%]
+tests_browser/test_checkout_browser.py::test_tc16_bug_orphan_order_invalid_user FAILED [ 88%]
+tests_browser/test_checkout_browser.py::test_tc17_unauthenticated_access_redirect_to_login PASSED [ 94%]
+tests_browser/test_checkout_browser.py::test_tc18_cart_with_nonexistent_product_id_redirect_to_cart PASSED [100%]
+
+================================== FAILURES ===================================
+____________________ test_tc11_bug_phone_contains_letters _____________________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="9db4b5620284efb5c4281a71669bc665")>
+live_server = 'http://127.0.0.1:54925'
+isolated_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-16\\test_tc11_bug_phone_contains_l0\\test_shop_browser.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc11_bug_phone_contains_letters(browser, live_server, isolated_db):
+        """TC ID: TC11 (BUG-01) - Săn lỗi: Nhập SĐT chứa chữ cái vẫn đặt hàng thành công."""
+        set_flask_session(browser, live_server, {"user_id": 1, "username": "Nguyễn Văn Test", "cart": {"1": 1}})
+        browser.get(f"{live_server}/checkout")
+        fill_and_submit_checkout(
+            browser, "TC11 (BUG-01)", "SĂN LỖI: Nhập SĐT bằng chữ 'so_dien_thoai_sai' vẫn tạo đơn!",
+            "P6 (Thiếu validation SĐT)", "Lê Văn C", "so_dien_thoai_sai", "Hà Nội", is_bug=True
+        )
+    
+>       assert browser.current_url.endswith("/checkout"), (
+            "LỖI PHÁT HIỆN (BUG-01): Hệ thống không chặn SĐT chứa chữ cái ('so_dien_thoai_sai'), vẫn chuyển hướng tạo đơn thành công!"
+        )
+E       AssertionError: LỖI PHÁT HIỆN (BUG-01): Hệ thống không chặn SĐT chứa chữ cái ('so_dien_thoai_sai'), vẫn chuyển hướng tạo đơn thành công!
+E       assert False
+E        +  where False = <built-in method endswith of str object at 0x000001F498E83690>('/checkout')
+E        +    where <built-in method endswith of str object at 0x000001F498E83690> = 'http://127.0.0.1:54925/orders'.endswith
+E        +      where 'http://127.0.0.1:54925/orders' = <selenium.webdriver.chrome.webdriver.WebDriver (session="9db4b5620284efb5c4281a71669bc665")>.current_url
+
+tests_browser\test_checkout_browser.py:293: AssertionError
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:28] "GET /checkout HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:28] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:29] "[32mPOST /checkout HTTP/1.1[0m" 302 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:29] "GET /orders HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:29] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+________________________ test_tc12_bug_phone_too_short ________________________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="9db4b5620284efb5c4281a71669bc665")>
+live_server = 'http://127.0.0.1:54925'
+isolated_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-16\\test_tc12_bug_phone_too_short0\\test_shop_browser.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc12_bug_phone_too_short(browser, live_server, isolated_db):
+        """TC ID: TC12 (BUG-02) - Săn lỗi: Nhập SĐT quá ngắn ('123') vẫn đặt hàng thành công."""
+        set_flask_session(browser, live_server, {"user_id": 1, "username": "Nguyễn Văn Test", "cart": {"1": 1}})
+        browser.get(f"{live_server}/checkout")
+        fill_and_submit_checkout(
+            browser, "TC12 (BUG-02)", "SĂN LỖI: Nhập SĐT chỉ 3 chữ số ('123') vẫn tạo đơn!",
+            "P6 (Thiếu kiểm tra độ dài SĐT)", "Lê Văn C", "123", "Hà Nội", is_bug=True
+        )
+    
+>       assert browser.current_url.endswith("/checkout"), (
+            "LỖI PHÁT HIỆN (BUG-02): Hệ thống cho phép đặt hàng với số điện thoại chỉ có 3 chữ số ('123')!"
+        )
+E       AssertionError: LỖI PHÁT HIỆN (BUG-02): Hệ thống cho phép đặt hàng với số điện thoại chỉ có 3 chữ số ('123')!
+E       assert False
+E        +  where False = <built-in method endswith of str object at 0x000001F4997972D0>('/checkout')
+E        +    where <built-in method endswith of str object at 0x000001F4997972D0> = 'http://127.0.0.1:54925/orders'.endswith
+E        +      where 'http://127.0.0.1:54925/orders' = <selenium.webdriver.chrome.webdriver.WebDriver (session="9db4b5620284efb5c4281a71669bc665")>.current_url
+
+tests_browser\test_checkout_browser.py:308: AssertionError
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:30] "GET /checkout HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:30] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:30] "[32mPOST /checkout HTTP/1.1[0m" 302 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:30] "GET /orders HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:30] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+____________________ test_tc13_bug_negative_cart_quantity _____________________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="9db4b5620284efb5c4281a71669bc665")>
+live_server = 'http://127.0.0.1:54925'
+isolated_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-16\\test_tc13_bug_negative_cart_qu0\\test_shop_browser.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc13_bug_negative_cart_quantity(browser, live_server, isolated_db):
+        """TC ID: TC13 (BUG-03) - Săn lỗi nghiêm trọng: Giỏ hàng số lượng âm tạo đơn hàng âm tiền (-700.000 đ)."""
+        set_flask_session(browser, live_server, {"user_id": 1, "username": "Nguyễn Văn Test", "cart": {"1": -2}})
+        browser.get(f"{live_server}/checkout")
+        fill_and_submit_checkout(
+            browser, "TC13 (BUG-03)", "SĂN LỖI NGHIÊM TRỌNG: Giỏ hàng số lượng âm (-2) -> Tổng tiền -700.000 đ!",
+            "P6 (Thiếu kiểm tra quantity > 0)", "Kẻ Gian", "0912345678", "Hà Nội", is_bug=True
+        )
+    
+        conn = sqlite3.connect(isolated_db)
+        conn.row_factory = sqlite3.Row
+        order = conn.execute("SELECT * FROM orders WHERE receiver = 'Kẻ Gian'").fetchone()
+        conn.close()
+>       assert order is None, (
+            f"LỖI NGHIÊM TRỌNG (BUG-03): Đơn hàng được tạo với tổng tiền âm: {order['total'] if order else 0} đ"
+        )
+E       AssertionError: LỖI NGHIÊM TRỌNG (BUG-03): Đơn hàng được tạo với tổng tiền âm: -700000 đ
+E       assert <sqlite3.Row object at 0x000001F49A80B3A0> is None
+
+tests_browser\test_checkout_browser.py:327: AssertionError
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:31] "GET /checkout HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:31] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:31] "[32mPOST /checkout HTTP/1.1[0m" 302 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:31] "GET /orders HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:31] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+______________________ test_tc14_bug_zero_cart_quantity _______________________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="9db4b5620284efb5c4281a71669bc665")>
+live_server = 'http://127.0.0.1:54925'
+isolated_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-16\\test_tc14_bug_zero_cart_quanti0\\test_shop_browser.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc14_bug_zero_cart_quantity(browser, live_server, isolated_db):
+        """TC ID: TC14 (BUG-04) - Săn lỗi: Giỏ hàng số lượng 0 tạo đơn 0 đồng."""
+        set_flask_session(browser, live_server, {"user_id": 1, "username": "Nguyễn Văn Test", "cart": {"1": 0}})
+        browser.get(f"{live_server}/checkout")
+        fill_and_submit_checkout(
+            browser, "TC14 (BUG-04)", "SĂN LỖI: Giỏ hàng số lượng 0 -> Tạo đơn hàng Tổng tiền 0 đ!",
+            "P6 (Thiếu kiểm tra quantity > 0)", "Khách Test", "0912345678", "Hà Nội", is_bug=True
+        )
+    
+        conn = sqlite3.connect(isolated_db)
+        order = conn.execute("SELECT * FROM orders WHERE total = 0").fetchone()
+        conn.close()
+>       assert order is None, "LỖI PHÁT HIỆN (BUG-04): Hệ thống cho phép tạo đơn hàng 0 sản phẩm, tổng tiền 0 đồng!"
+E       AssertionError: LỖI PHÁT HIỆN (BUG-04): Hệ thống cho phép tạo đơn hàng 0 sản phẩm, tổng tiền 0 đồng!
+E       assert (1, 1, '[{"name": "Hoa hồng đỏ", "quantity": 0, "price": 350000}]', 0, 'Khách Test', '0912345678', ...) is None
+
+tests_browser\test_checkout_browser.py:345: AssertionError
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:32] "GET /checkout HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:32] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:32] "[32mPOST /checkout HTTP/1.1[0m" 302 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:32] "GET /orders HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:32] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+____________________ test_tc15_bug_stored_xss_in_receiver _____________________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="9db4b5620284efb5c4281a71669bc665")>
+live_server = 'http://127.0.0.1:54925'
+isolated_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-16\\test_tc15_bug_stored_xss_in_re0\\test_shop_browser.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc15_bug_stored_xss_in_receiver(browser, live_server, isolated_db):
+        """TC ID: TC15 (BUG-05) - Săn lỗ hổng bảo mật: Stored XSS lưu thẳng thẻ <script> vào CSDL."""
+        xss_payload = "<script>alert('XSS')</script>"
+        set_flask_session(browser, live_server, {"user_id": 1, "username": "Nguyễn Văn Test", "cart": {"1": 1}})
+        browser.get(f"{live_server}/checkout")
+        fill_and_submit_checkout(
+            browser, "TC15 (BUG-05)", "SĂN LỖ HỔNG XSS: Lưu mã độc <script>alert('XSS')</script> vào DB!",
+            "P6 (Thiếu sanitize HTML)", xss_payload, "0912345678", "Hà Nội", is_bug=True
+        )
+    
+        conn = sqlite3.connect(isolated_db)
+        conn.row_factory = sqlite3.Row
+        order = conn.execute("SELECT * FROM orders WHERE phone = '0912345678'").fetchone()
+        conn.close()
+        assert order is not None
+>       assert "<script>" not in order["receiver"], (
+            "LỖ HỔNG BẢO MẬT (BUG-05): Hệ thống lưu nguyên văn mã XSS vào CSDL!"
+        )
+E       AssertionError: LỖ HỔNG BẢO MẬT (BUG-05): Hệ thống lưu nguyên văn mã XSS vào CSDL!
+E       assert '<script>' not in "<script>ale...S')</script>"
+E         
+E         '<script>' is contained here:
+E           <script>alert('XSS')</script>
+E         ? ++++++++
+
+tests_browser\test_checkout_browser.py:364: AssertionError
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:33] "GET /checkout HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:33] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:34] "[32mPOST /checkout HTTP/1.1[0m" 302 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:34] "GET /orders HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:34] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+___________________ test_tc16_bug_orphan_order_invalid_user ___________________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="9db4b5620284efb5c4281a71669bc665")>
+live_server = 'http://127.0.0.1:54925'
+isolated_db = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\pytest-of-Admin\\pytest-16\\test_tc16_bug_orphan_order_inv0\\test_shop_browser.db'
+
+    @pytest.mark.bug_hunting
+    def test_tc16_bug_orphan_order_invalid_user(browser, live_server, isolated_db):
+        """TC ID: TC16 (BUG-06) - Săn lỗi toàn vẹn CSDL: Tạo đơn hàng mồ côi cho user_id = 999999."""
+        set_flask_session(browser, live_server, {"user_id": 999999, "username": "User Không Tồn Tại", "cart": {"1": 1}})
+        browser.get(f"{live_server}/checkout")
+        fill_and_submit_checkout(
+            browser, "TC16 (BUG-06)", "SĂN LỖI KHÓA NGOẠI: Tạo đơn mồ côi cho user_id = 999999!",
+            "P6 (Thiếu kiểm tra khóa ngoại user_id)", "Khách Mồ Côi", "0912345678", "Hà Nội", is_bug=True
+        )
+    
+        conn = sqlite3.connect(isolated_db)
+        order = conn.execute("SELECT * FROM orders WHERE user_id = 999999").fetchone()
+        conn.close()
+>       assert order is None, "LỖI TOÀN VẸN CSDL (BUG-06): Tạo đơn hàng cho user_id không tồn tại trong bảng users!"
+E       AssertionError: LỖI TOÀN VẸN CSDL (BUG-06): Tạo đơn hàng cho user_id không tồn tại trong bảng users!
+E       assert (1, 999999, '[{"name": "Hoa hồng đỏ", "quantity": 1, "price": 350000}]', 350000, 'Khách Mồ Côi', '0912345678', ...) is None
+
+tests_browser\test_checkout_browser.py:382: AssertionError
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:34] "GET /checkout HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:34] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:35] "[32mPOST /checkout HTTP/1.1[0m" 302 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:35] "GET /orders HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [07/Nov/2026 17:30:35] "[36mGET /static/style.css HTTP/1.1[0m" 304 -
+=========================== short test summary info ===========================
+FAILED tests_browser/test_checkout_browser.py::test_tc11_bug_phone_contains_letters
+FAILED tests_browser/test_checkout_browser.py::test_tc12_bug_phone_too_short
+FAILED tests_browser/test_checkout_browser.py::test_tc13_bug_negative_cart_quantity
+FAILED tests_browser/test_checkout_browser.py::test_tc14_bug_zero_cart_quantity
+FAILED tests_browser/test_checkout_browser.py::test_tc15_bug_stored_xss_in_receiver
+FAILED tests_browser/test_checkout_browser.py::test_tc16_bug_orphan_order_invalid_user
+======================== 6 failed, 12 passed in 22.87s ========================

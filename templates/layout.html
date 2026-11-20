@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Tiệm Hoa Nhóm 18{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Thanh menu điều hướng dùng chung cho mọi trang -->
+<header class="navbar">
+    <a class="brand" href="{{ url_for('index') }}">🌸 Tiệm Hoa Nhóm 18</a>
+    <nav>
+        <a href="{{ url_for('index') }}">Trang chủ</a>
+        <a href="{{ url_for('cart') }}">Giỏ hàng ({{ cart_count }})</a>
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('orders') }}">Đơn hàng</a>
+            <span class="hello">Xin chào, {{ session['username'] }}</span>
+            <a href="{{ url_for('logout') }}">Đăng xuất</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Đăng nhập</a>
+            <a href="{{ url_for('register') }}">Đăng ký</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main class="container">
+    <!-- Hiển thị thông báo (flash) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    © Tiệm Hoa Nhóm 18 - Bài tập lớn
+</footer>
+<script>
+    // Xử lý cập nhật số lượng
+    document.querySelectorAll('.update-quantity').forEach(input => {
+        input.addEventListener('change', function() {
+            const productId = this.dataset.productId;
+            const newQuantity = this.value;
+            
+            if (newQuantity < 1) {
+                alert('Số lượng không hợp lệ!');
+                return;
+            }
+
+            fetch(`/update_cart/${productId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `quantity=${newQuantity}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if(data.success) {
+                    location.reload(); // Tải lại trang để cập nhật tổng tiền
+                } else {
+                    alert(data.message || 'Có lỗi xảy ra');
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    });
+
+    // Xử lý hủy đơn hàng
+    document.querySelectorAll('.cancel-order-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if(confirm('Bạn có chắc chắn muốn hủy đơn hàng này?')) {
+                const orderId = this.dataset.orderId;
+                
+                fetch(`/cancel_order/${orderId}`, {
+                    method: 'POST',
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if(data.success) {
+                        alert('Hủy đơn hàng thành công!');
+                        location.reload();
+                    } else {
+                        alert(data.message || 'Lỗi khi hủy đơn hàng');
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            }
+        });
+    });
+</script>
+</body>
+</html>

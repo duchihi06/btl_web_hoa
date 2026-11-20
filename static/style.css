@@ -1,0 +1,182 @@
+/* ===== Thiết lập chung ===== */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #fff7f9;
+    color: #333;
+    line-height: 1.5;
+}
+
+a { color: #d6336c; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+    min-height: 60vh;
+}
+
+/* ===== Thanh menu ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 24px;
+    background: #d6336c;
+    color: #fff;
+}
+.navbar .brand { color: #fff; font-size: 1.4rem; font-weight: bold; }
+.navbar nav { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.navbar nav a { color: #fff; }
+.navbar .hello { font-style: italic; opacity: 0.9; }
+
+/* ===== Banner trang chủ ===== */
+.hero {
+    text-align: center;
+    padding: 32px 16px;
+    background: #ffe3ec;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+.hero h1 { margin: 0 0 8px; color: #d6336c; }
+.section-title { color: #a61e4d; border-left: 5px solid #d6336c; padding-left: 10px; }
+
+/* ===== Lưới sản phẩm (grid) ===== */
+.product-grid {
+    display: grid;
+    /* tự chia cột: mỗi thẻ rộng tối thiểu 240px */
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-4px); }
+
+/* Khung ảnh có tỉ lệ cố định 4:3 để mọi ảnh đồng đều */
+.card-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #fde8ef;
+}
+/* object-fit: cover -> ảnh phủ kín khung, tự cắt phần thừa, KHÔNG bị méo */
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+.card-body h3 { margin: 0 0 6px; color: #a61e4d; }
+.card-body .desc { font-size: 0.9rem; color: #666; flex: 1; margin: 0 0 8px; }
+.price { font-weight: bold; color: #d6336c; font-size: 1.1rem; margin: 0 0 10px; }
+
+/* ===== Nút bấm ===== */
+.btn {
+    display: inline-block;
+    background: #d6336c;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    text-align: center;
+}
+.btn:hover { background: #b02a5a; text-decoration: none; }
+.btn-danger { background: #868e96; padding: 6px 12px; }
+.btn-danger:hover { background: #c92a2a; }
+.card-body .btn { width: 100%; }
+
+/* ===== Form đăng nhập / đăng ký / đặt hàng ===== */
+.form-box {
+    max-width: 420px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.form-box h2, .form-box h3 { margin-top: 0; color: #a61e4d; }
+.form-box label { display: block; margin: 12px 0 4px; font-weight: 600; }
+.form-box input, .form-box textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+.form-box .btn { width: 100%; margin-top: 16px; }
+.note { text-align: center; margin-top: 12px; }
+
+/* ===== Thông báo ===== */
+.flash { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+.flash.success { background: #d3f9d8; color: #2b8a3e; }
+.flash.error { background: #ffe3e3; color: #c92a2a; }
+
+/* ===== Giỏ hàng ===== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.table th, .table td { padding: 12px; text-align: left; border-bottom: 1px solid #f1f1f1; }
+.table th { background: #ffe3ec; color: #a61e4d; }
+.cell-product { display: flex; align-items: center; gap: 12px; }
+.cell-product img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.cart-total { text-align: right; margin-top: 16px; font-size: 1.2rem; }
+.cart-total .btn { margin-top: 8px; }
+.empty { text-align: center; padding: 40px 0; }
+
+/* ===== Đặt hàng ===== */
+.checkout-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.summary {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.summary h3 { margin-top: 0; color: #a61e4d; }
+.summary ul { list-style: none; padding: 0; margin: 0; }
+.summary li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #ddd; }
+.cart-total-line { text-align: right; font-size: 1.1rem; }
+.checkout-wrap .form-box { margin: 0; max-width: none; }
+
+/* ===== Lịch sử đơn hàng ===== */
+.order {
+    background: #fff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 16px;
+}
+.order-head { display: flex; justify-content: space-between; color: #a61e4d; }
+.order ul { margin: 8px 0; padding-left: 20px; }
+.order-info { color: #666; font-size: 0.9rem; }
+.order-total { text-align: right; margin: 0; }
+
+/* ===== Chân trang ===== */
+.footer { text-align: center; padding: 16px; color: #888; }
+
+/* ===== Màn hình nhỏ (điện thoại) ===== */
+@media (max-width: 600px) {
+    .navbar { justify-content: center; }
+    .table th:nth-child(2), .table td:nth-child(2) { display: none; }
+}

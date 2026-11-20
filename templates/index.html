@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Chào mừng đến Tiệm Hoa Nhóm 18</h1>
+    <p>Lớp học thầy Huy - Cơn mưa điểm A</p>
+</section>
+
+<h2 class="section-title">Sản phẩm nổi bật</h2>
+
+<!-- Lưới sản phẩm: mỗi hoa là 1 thẻ (card) có ảnh -->
+<div class="product-grid">
+    {% for p in products %}
+    <div class="card">
+        <div class="card-img">
+            <!-- onerror: nếu link ảnh hỏng thì tự đổi sang ảnh dự phòng -->
+            <img src="{{ p['image_url'] }}" alt="{{ p['name'] }}" loading="lazy"
+                 onerror="this.onerror=null; this.src='{{ url_for('static', filename='placeholder.svg') }}';">
+        </div>
+        <div class="card-body">
+            <h3>{{ p['name'] }}</h3>
+            <p class="desc">{{ p['description'] }}</p>
+            <p class="price">{{ p['price'] | vnd }}</p>
+            <form method="post" action="{{ url_for('add_to_cart', product_id=p['id']) }}">
+                <button type="submit" class="btn">Thêm vào giỏ</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

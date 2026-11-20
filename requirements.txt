@@ -1,0 +1,4 @@
+Flask
+pytest>=9.0.0
+pytest-cov>=7.0.0
+selenium>=4.20.0

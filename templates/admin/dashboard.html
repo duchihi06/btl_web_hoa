@@ -1,0 +1,94 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block header_title %}Bảng Điều Khiển{% endblock %}
+
+{% block content %}
+<!-- 1. Ba thẻ thống kê con số -->
+<div style="display: flex; gap: 20px; margin-bottom: 30px;">
+    <div style="flex: 1; background: #fff; padding: 20px; border-radius: 8px; border-left: 5px solid #3498db; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+        <h4>Tổng Số Đơn Hàng</h4>
+        <h2 style="font-size: 2em; margin-top: 10px;">{{ orders_count }}</h2>
+    </div>
+    <div style="flex: 1; background: #fff; padding: 20px; border-radius: 8px; border-left: 5px solid #2ecc71; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+        <h4>Tổng Doanh Thu (Đã Giao)</h4>
+        <h2 style="font-size: 2em; margin-top: 10px; color: #2ecc71;">{{ revenue | vnd }}</h2>
+    </div>
+    <div style="flex: 1; background: #fff; padding: 20px; border-radius: 8px; border-left: 5px solid #9b59b6; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+        <h4>Sản Phẩm Trong Kho</h4>
+        <h2 style="font-size: 2em; margin-top: 10px;">{{ products_count }}</h2>
+    </div>
+</div>
+
+<!-- Nhúng thư viện vẽ biểu đồ Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- 2. Khu vực hiển thị Biểu đồ -->
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    
+    <!-- Biểu đồ Tròn: Trạng thái đơn hàng -->
+    <div style="flex: 1; min-width: 300px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+        <h4 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">Tỷ lệ Trạng thái Đơn hàng</h4>
+        <div style="position: relative; height: 250px;">
+            <canvas id="orderStatusChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Biểu đồ Cột: Tổng quan -->
+    <div style="flex: 1; min-width: 300px; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+        <h4 style="text-align: center; margin-bottom: 20px; color: #2c3e50;">Tổng quan Hệ thống</h4>
+        <div style="position: relative; height: 250px;">
+            <canvas id="overviewChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- 3. Kịch bản vẽ biểu đồ -->
+<script>
+    // Cấu hình Biểu đồ Tròn (Doughnut)
+    const ctx1 = document.getElementById('orderStatusChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'doughnut',
+        data: {
+            labels: {{ status_labels | tojson }},
+            datasets: [{
+                data: {{ status_counts | tojson }},
+                // Các màu tương ứng: Vàng, Xanh dương, Xanh lá, Đỏ
+                backgroundColor: ['#f1c40f', '#3498db', '#2ecc71', '#e74c3c', '#95a5a6'], 
+                borderWidth: 1
+            }]
+        },
+        options: { 
+            responsive: true, 
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+
+    // Cấu hình Biểu đồ Cột (Bar)
+    const ctx2 = document.getElementById('overviewChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: ['Tổng Sản Phẩm', 'Tổng Đơn Hàng'],
+            datasets: [{
+                label: 'Số lượng',
+                data: [{{ products_count }}, {{ orders_count }}],
+                backgroundColor: ['#9b59b6', '#3498db'],
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { 
+                y: { beginAtZero: true, ticks: { stepSize: 1 } } 
+            },
+            plugins: {
+                legend: { display: false } // Ẩn chú thích vì chỉ có 1 dải dữ liệu
+            }
+        }
+    });
+</script>
+{% endblock %}

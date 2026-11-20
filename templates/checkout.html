@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block title %}Đặt hàng - Tiệm Hoa Nhóm 18{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Xác nhận đặt hàng</h2>
+
+<div class="checkout-wrap">
+    <!-- Tóm tắt đơn hàng -->
+    <div class="summary">
+        <h3>Đơn hàng của bạn</h3>
+        <ul>
+            {% for it in items %}
+            <li>
+                <span>{{ it.product['name'] }} × {{ it.quantity }}</span>
+                <span>{{ it.subtotal | vnd }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="cart-total-line">Tổng cộng: <strong>{{ total | vnd }}</strong></p>
+    </div>
+
+    <!-- Form thông tin nhận hàng -->
+    <div class="form-box">
+        <h3>Thông tin nhận hàng</h3>
+        <form method="post">
+            <label>Tên người nhận</label>
+            <input type="text" name="receiver" value="{{ session['username'] }}" required>
+
+            <label>Số điện thoại</label>
+            <input type="text" name="phone" required>
+
+            <label>Địa chỉ giao hàng</label>
+            <textarea name="address" rows="3" required></textarea>
+
+            <button type="submit" class="btn">Xác nhận đặt hàng</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

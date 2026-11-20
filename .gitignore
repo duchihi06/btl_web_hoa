@@ -1,0 +1,17 @@
+# Python / Virtual Environment
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & Coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & Office temp files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
