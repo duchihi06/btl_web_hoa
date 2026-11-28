@@ -1,0 +1,421 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795626852131,132,Dang nhap,200,OK,Kiem thu dat hoa 1-1,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,123,0,23
+1795626852265,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626852268,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852275,6,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,6,0,1
+1795626852281,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626852288,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852293,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,0
+1795626852301,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852305,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852312,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852317,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,0
+1795626852324,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626852328,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,2,2,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852335,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,2,2,http://127.0.0.1:5000/api/products,4,0,1
+1795626852340,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,2,2,http://127.0.0.1:5000/api/orders,5,0,0
+1795626852346,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,2,2,http://127.0.0.1:5000/api/products,5,0,1
+1795626852351,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,2,2,http://127.0.0.1:5000/api/orders,7,0,1
+1795626852358,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,2,2,http://127.0.0.1:5000/api/products,4,0,1
+1795626852362,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,2,2,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852369,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-1,text,true,,13096,290,2,2,http://127.0.0.1:5000/api/products,4,0,1
+1795626852373,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-1,text,true,,309,464,2,2,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852329,94,Dang nhap,200,OK,Kiem thu dat hoa 1-2,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,93,0,0
+1795626852423,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852428,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626852435,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626852439,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626852446,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852451,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626852458,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626852461,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852468,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626852472,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626852478,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626852481,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852488,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626852492,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626852498,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626852502,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626852509,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,1
+1795626852514,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852520,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-2,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852525,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-2,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626852578,85,Dang nhap,200,OK,Kiem thu dat hoa 1-3,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,85,0,1
+1795626852663,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626852666,10,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,10,0,0
+1795626852676,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852681,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626852688,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626852692,12,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,11,0,1
+1795626852704,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852709,9,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,9,0,1
+1795626852720,6,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,1
+1795626852726,9,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,9,0,1
+1795626852735,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852740,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,0
+1795626852747,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,1
+1795626852752,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626852760,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626852763,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852770,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626852774,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626852780,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-3,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626852784,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-3,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626852828,84,Dang nhap,200,OK,Kiem thu dat hoa 1-4,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,84,0,1
+1795626852913,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,1
+1795626852916,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626852921,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,1
+1795626852927,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626852933,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626852937,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626852943,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852947,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852954,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626852958,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852964,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852968,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626852974,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626852978,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626852983,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626852987,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626852992,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626852996,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853002,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-4,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853006,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-4,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853079,91,Dang nhap,200,OK,Kiem thu dat hoa 1-5,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,91,0,1
+1795626853171,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626853174,10,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,10,0,0
+1795626853184,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626853188,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853194,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626853197,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853204,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626853207,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626853213,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626853217,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853222,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853226,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853232,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853236,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853242,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626853246,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853251,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853255,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853262,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-5,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626853266,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-5,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853327,85,Dang nhap,200,OK,Kiem thu dat hoa 1-6,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,85,0,0
+1795626853413,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626853416,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626853422,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853426,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853433,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,0
+1795626853438,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853445,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626853449,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853455,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853459,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853465,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853469,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853476,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626853480,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626853487,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626853491,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626853498,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853502,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853509,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-6,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626853513,8,Dat hoa,201,CREATED,Kiem thu dat hoa 1-6,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,8,0,1
+1795626853577,87,Dang nhap,200,OK,Kiem thu dat hoa 1-7,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,87,0,2
+1795626853664,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853669,10,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,10,0,0
+1795626853680,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626853684,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853689,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626853693,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853698,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626853701,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853707,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626853711,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626853718,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853722,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853729,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626853733,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853739,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626853742,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626853748,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853752,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626853758,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-7,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626853761,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-7,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853827,87,Dang nhap,200,OK,Kiem thu dat hoa 1-8,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,87,0,1
+1795626853915,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626853917,12,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,12,0,1
+1795626853930,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,0
+1795626853936,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,0
+1795626853943,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853948,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626853954,7,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,7,0,1
+1795626853961,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626853968,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626853971,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626853977,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626853981,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626853987,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626853990,8,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,8,0,1
+1795626853999,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854002,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626854008,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854011,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626854017,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-8,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854020,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-8,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626854077,87,Dang nhap,200,OK,Kiem thu dat hoa 1-9,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,87,0,1
+1795626854165,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626854168,10,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,10,0,0
+1795626854178,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626854182,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626854188,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626854192,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854198,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854203,8,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,8,0,1
+1795626854211,8,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,8,0,4
+1795626854219,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626854225,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854228,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626854233,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854237,4,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,4,0,0
+1795626854242,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854245,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626854250,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854254,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,309,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854259,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-9,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626854263,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-9,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626854328,88,Dang nhap,200,OK,Kiem thu dat hoa 1-10,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,88,0,1
+1795626854417,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626854420,11,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,11,0,0
+1795626854431,6,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,6,0,1
+1795626854438,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626854444,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626854449,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854454,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854457,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626854464,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,0
+1795626854469,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626854476,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854479,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854484,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854487,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626854493,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854496,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626854501,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626854505,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854510,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-10,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854514,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-10,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854579,90,Dang nhap,200,OK,Kiem thu dat hoa 1-11,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,90,0,0
+1795626854669,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,1
+1795626854672,9,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,9,0,0
+1795626854682,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,0
+1795626854688,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,7,0,0
+1795626854696,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854699,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626854706,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854710,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854715,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626854720,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854726,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854730,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854736,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854739,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626854745,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854749,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854755,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854759,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854765,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-11,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854768,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-11,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626854828,85,Dang nhap,200,OK,Kiem thu dat hoa 1-12,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,85,0,1
+1795626854913,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854916,11,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,11,0,1
+1795626854927,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854931,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854937,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,0
+1795626854942,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626854948,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626854952,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,7,0,0
+1795626854960,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626854964,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626854971,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626854976,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854982,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626854985,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626854991,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,1
+1795626854996,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626855002,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626855005,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626855011,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-12,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855014,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-12,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855077,87,Dang nhap,200,OK,Kiem thu dat hoa 1-13,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,87,0,0
+1795626855165,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855169,14,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,14,0,0
+1795626855184,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855188,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626855195,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855200,9,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,9,0,0
+1795626855209,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,1
+1795626855215,8,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,8,0,0
+1795626855223,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855228,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626855235,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626855239,8,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,8,0,1
+1795626855247,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855252,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626855259,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626855263,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626855270,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855274,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626855281,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-13,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626855285,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-13,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626855328,89,Dang nhap,200,OK,Kiem thu dat hoa 1-14,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,89,0,1
+1795626855418,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626855420,11,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,11,0,1
+1795626855431,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,1
+1795626855436,8,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,8,0,1
+1795626855444,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855449,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855455,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855458,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855463,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855467,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626855473,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855477,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626855483,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626855486,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855491,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626855494,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626855499,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626855503,4,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,4,0,0
+1795626855508,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-14,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855511,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-14,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626855578,93,Dang nhap,200,OK,Kiem thu dat hoa 1-15,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,92,0,1
+1795626855671,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855674,10,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,10,0,0
+1795626855684,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855688,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626855695,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855700,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626855707,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855710,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626855717,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855721,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626855727,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626855730,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626855737,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855741,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855747,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626855751,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626855757,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626855762,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855768,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-15,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855771,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-15,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855827,85,Dang nhap,200,OK,Kiem thu dat hoa 1-16,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,85,0,1
+1795626855912,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626855914,12,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,12,0,1
+1795626855926,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626855929,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626855935,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855939,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855944,6,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,6,0,1
+1795626855950,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626855957,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626855959,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626855964,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,1
+1795626855969,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626855976,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855979,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855985,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855988,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626855994,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626855997,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856003,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-16,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856006,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-16,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856078,89,Dang nhap,200,OK,Kiem thu dat hoa 1-17,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,89,0,1
+1795626856168,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626856170,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856177,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626856182,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626856190,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,0
+1795626856195,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856202,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856206,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856211,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856214,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626856219,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856223,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856229,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856233,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856238,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856241,7,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,7,0,1
+1795626856248,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856252,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856257,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-17,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626856262,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-17,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626856330,88,Dang nhap,200,OK,Kiem thu dat hoa 1-18,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,88,0,3
+1795626856418,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,1
+1795626856420,11,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,11,0,1
+1795626856431,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626856435,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856441,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626856444,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856449,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856452,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856457,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856461,4,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,4,0,0
+1795626856465,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626856470,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626856476,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856479,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856485,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626856489,4,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,4,0,0
+1795626856494,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856498,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,4,0,0
+1795626856503,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-18,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856506,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-18,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626856578,86,Dang nhap,200,OK,Kiem thu dat hoa 1-19,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,86,0,0
+1795626856664,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856667,10,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,10,0,1
+1795626856677,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626856681,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856686,6,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,6,0,1
+1795626856693,8,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,8,0,0
+1795626856701,5,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,5,0,1
+1795626856707,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626856713,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856716,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856723,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856726,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626856732,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856735,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,4,0,0
+1795626856740,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856743,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626856749,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856752,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856757,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-19,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,0
+1795626856761,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-19,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856831,88,Dang nhap,200,OK,Kiem thu dat hoa 1-20,text,true,,497,227,1,1,http://127.0.0.1:5000/api/login,87,0,1
+1795626856919,2,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,2,0,0
+1795626856921,11,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,10,0,1
+1795626856932,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856935,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856941,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626856945,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,0
+1795626856951,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856955,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856960,4,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,4,0,1
+1795626856964,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,1
+1795626856969,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856972,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856979,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,0
+1795626856983,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626856988,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626856991,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
+1795626856997,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626857000,5,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,5,0,0
+1795626857005,3,Xem danh sach hoa,200,OK,Kiem thu dat hoa 1-20,text,true,,13096,290,1,1,http://127.0.0.1:5000/api/products,3,0,1
+1795626857008,6,Dat hoa,201,CREATED,Kiem thu dat hoa 1-20,text,true,,310,464,1,1,http://127.0.0.1:5000/api/orders,6,0,1
