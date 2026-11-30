@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://127.0.0.1:5000/api/admin/products
+description: ""
+url: http://127.0.0.1:5000/api/admin/products
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Hoa kiem thu phan quyen\",\r
+
+    \  \"price\": 10000\r
+
+    }"
+order: 3000

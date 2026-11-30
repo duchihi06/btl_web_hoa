@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://127.0.0.1:5000/api/orders
+description: ""
+url: http://127.0.0.1:5000/api/orders
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"receiver\": \"Khach kiem thu\",\r
+
+    \  \"phone\": \"0900000000\",\r
+
+    \  \"address\": \"Dia chi kiem thu\",\r
+
+    \  \"items\": [\r
+
+    \    {\"product_id\": 1, \"quantity\": 1}\r
+
+    \  ]\r
+
+    }"
+order: 1000
