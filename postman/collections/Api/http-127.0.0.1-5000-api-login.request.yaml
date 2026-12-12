@@ -1,0 +1,15 @@
+$kind: http-request
+name: http://127.0.0.1:5000/api/login
+description: ""
+url: http://127.0.0.1:5000/api/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"username\": \"thang_tx2\",\r
+
+    \  \"password\": \"123456\"\r
+
+    }"
+order: 2000
