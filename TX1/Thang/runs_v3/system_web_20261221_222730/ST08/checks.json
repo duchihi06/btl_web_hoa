@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Chặn SĐT rỗng và đặt được sau khi điền đủ",
+    "passed": true,
+    "expected": "Chặn rỗng -> đặt thành công",
+    "actual": "http://127.0.0.1:58023/orders"
+  }
+]

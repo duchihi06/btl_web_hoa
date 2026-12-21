@@ -1,0 +1,26 @@
+[
+  {
+    "step": 1,
+    "description": "Mở trang đăng nhập (khach_test)",
+    "url": "http://127.0.0.1:65067/login",
+    "screenshot": "step_01.png"
+  },
+  {
+    "step": 2,
+    "description": "Đăng nhập tài khoản khach_test",
+    "url": "http://127.0.0.1:65067/",
+    "screenshot": "step_02.png"
+  },
+  {
+    "step": 3,
+    "description": "Mở giỏ hàng xác nhận đang trống",
+    "url": "http://127.0.0.1:65067/cart",
+    "screenshot": "step_03.png"
+  },
+  {
+    "step": 4,
+    "description": "Truy cập trực tiếp /checkout khi giỏ trống",
+    "url": "http://127.0.0.1:65067/cart",
+    "screenshot": "step_04.png"
+  }
+]

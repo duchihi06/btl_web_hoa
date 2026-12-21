@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Đặt nhiều loại hoa tổng 1.190.000đ",
+    "passed": true,
+    "expected": "1.190.000đ, 2 loại hoa",
+    "actual": "http://127.0.0.1:62865/orders"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "step": 1,
+    "description": "Mở trang đăng nhập (khach_test)",
+    "url": "http://127.0.0.1:58023/login",
+    "screenshot": "step_01.png"
+  },
+  {
+    "step": 2,
+    "description": "Đăng nhập tài khoản khach_test",
+    "url": "http://127.0.0.1:58023/",
+    "screenshot": "step_02.png"
+  },
+  {
+    "step": 3,
+    "description": "Mở trang chủ danh mục hoa",
+    "url": "http://127.0.0.1:58023/",
+    "screenshot": "step_03.png"
+  },
+  {
+    "step": 4,
+    "description": "Nhấn Thêm vào giỏ sản phẩm ID 1",
+    "url": "http://127.0.0.1:58023/",
+    "screenshot": "step_04.png"
+  },
+  {
+    "step": 5,
+    "description": "Mở trang checkout thử bỏ trống SĐT",
+    "url": "http://127.0.0.1:58023/checkout",
+    "screenshot": "step_05.png"
+  },
+  {
+    "step": 6,
+    "description": "Trình duyệt chặn gửi biểu mẫu khi bỏ trống SĐT (HTML5 required)",
+    "url": "http://127.0.0.1:58023/checkout",
+    "screenshot": "step_06.png"
+  },
+  {
+    "step": 7,
+    "description": "Mở trang Xác nhận đặt hàng (/checkout)",
+    "url": "http://127.0.0.1:58023/checkout",
+    "screenshot": "step_07.png"
+  },
+  {
+    "step": 8,
+    "description": "Gửi biểu mẫu đặt hàng (SĐT='0912345678')",
+    "url": "http://127.0.0.1:58023/orders",
+    "screenshot": "step_08.png"
+  }
+]

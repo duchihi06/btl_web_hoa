@@ -1,0 +1,100 @@
+{
+  "suite": "integration",
+  "timestamp": "20261221_222234_348428",
+  "total": 15,
+  "passed": 13,
+  "failed": 2,
+  "errors": 0,
+  "cases": [
+    {
+      "id": "IT01",
+      "title": "Thêm hoa mới vào giỏ",
+      "status": "PASS",
+      "detail": "cart={'1': 1}; products giữ nguyên=True"
+    },
+    {
+      "id": "IT02",
+      "title": "Thêm lặp cùng sản phẩm",
+      "status": "PASS",
+      "detail": "cart={'1': 2}"
+    },
+    {
+      "id": "IT03",
+      "title": "Cập nhật số lượng và tổng tiền",
+      "status": "PASS",
+      "detail": "cart={'1': 2}; HTML có 700.000=True"
+    },
+    {
+      "id": "IT04",
+      "title": "Từ chối số lượng bằng 0",
+      "status": "PASS",
+      "detail": "cart={'1': 1}; thông báo=True"
+    },
+    {
+      "id": "IT05",
+      "title": "Thêm mã hoa không tồn tại",
+      "status": "PASS",
+      "detail": "Sản phẩm 99999 không tồn tại; cart={}"
+    },
+    {
+      "id": "IT06",
+      "title": "Lưu đơn hàng và làm trống giỏ",
+      "status": "PASS",
+      "detail": "orders=[{'id': 1, 'user_id': 2, 'detail': '[{\"name\": \"Hoa hồng đỏ\", \"quantity\": 2, \"price\": 350000}]', 'total': 700000, 'receiver': 'Nguoi nhan test', 'phone': '0900000000', 'address': 'Dia chi kiem thu', 'created_at': '21/12/2026 22:22', 'status': 'Chờ xử lý'}]; cart={}; path=/orders"
+    },
+    {
+      "id": "IT07",
+      "title": "Chặn tạo đơn từ giỏ trống",
+      "status": "PASS",
+      "detail": "orders=[]; path=/cart"
+    },
+    {
+      "id": "IT08",
+      "title": "Từ chối tên chỉ có khoảng trắng",
+      "status": "PASS",
+      "detail": "orders=[]; cart={'1': 1}; từ chối=True"
+    },
+    {
+      "id": "IT09",
+      "title": "Chặn đặt hàng khi chưa đăng nhập",
+      "status": "PASS",
+      "detail": "orders=[]; path=/login"
+    },
+    {
+      "id": "IT10",
+      "title": "Thêm hoa và đồng bộ danh mục",
+      "status": "PASS",
+      "detail": "products=[{'id': 7, 'name': 'Hoa kiem thu', 'price': 150000, 'description': 'Hoa dung de kiem thu', 'image_url': '/static/placeholder.svg'}]; trang chủ có hoa mới=True"
+    },
+    {
+      "id": "IT11",
+      "title": "Sửa hoa và đồng bộ danh mục",
+      "status": "PASS",
+      "detail": "products=[{'name': 'Hong vang test', 'price': 500000}]; trang chủ cập nhật=True"
+    },
+    {
+      "id": "IT12",
+      "title": "Xóa hoa khỏi CSDL và danh mục",
+      "status": "PASS",
+      "detail": "product_1=[]; nút mua ID1 còn=False"
+    },
+    {
+      "id": "IT13",
+      "title": "Chặn khách ghi dữ liệu quản trị",
+      "status": "PASS",
+      "detail": "CSDL giữ nguyên=True; bị chặn=True"
+    },
+    {
+      "id": "IT14",
+      "title": "Từ chối số điện thoại bằng chữ",
+      "status": "FAIL",
+      "detail": "orders=[{'id': 1, 'phone': 'abcdef'}]; cart={}"
+    },
+    {
+      "id": "IT15",
+      "title": "Đồng bộ giỏ sau khi admin xóa hoa",
+      "status": "FAIL",
+      "detail": "product_1=[]; giỏ hiển thị trống=True; cart={'1': 1}; badge_zero=False"
+    }
+  ]
+}

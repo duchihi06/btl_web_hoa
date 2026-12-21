@@ -1,0 +1,38 @@
+[
+  {
+    "step": 1,
+    "description": "Mở trang chủ danh mục hoa",
+    "url": "http://127.0.0.1:62576/",
+    "screenshot": "step_01.png"
+  },
+  {
+    "step": 2,
+    "description": "Nhấn Thêm vào giỏ sản phẩm ID 1",
+    "url": "http://127.0.0.1:62576/",
+    "screenshot": "step_02.png"
+  },
+  {
+    "step": 3,
+    "description": "Khách vãng lai bấm thanh toán → yêu cầu đăng nhập",
+    "url": "http://127.0.0.1:62576/login",
+    "screenshot": "step_03.png"
+  },
+  {
+    "step": 4,
+    "description": "Đăng nhập và giữ nguyên giỏ hàng cũ",
+    "url": "http://127.0.0.1:62576/",
+    "screenshot": "step_04.png"
+  },
+  {
+    "step": 5,
+    "description": "Mở trang Xác nhận đặt hàng (/checkout)",
+    "url": "http://127.0.0.1:62576/checkout",
+    "screenshot": "step_05.png"
+  },
+  {
+    "step": 6,
+    "description": "Gửi biểu mẫu đặt hàng (SĐT='0912345678')",
+    "url": "http://127.0.0.1:62576/orders",
+    "screenshot": "step_06.png"
+  }
+]

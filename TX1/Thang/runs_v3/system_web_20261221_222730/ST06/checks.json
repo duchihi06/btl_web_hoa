@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Giữ giỏ hàng sau đăng nhập và đặt thành công",
+    "passed": true,
+    "expected": "Đơn 350.000đ",
+    "actual": "http://127.0.0.1:62576/orders"
+  }
+]

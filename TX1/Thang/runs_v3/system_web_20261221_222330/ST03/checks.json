@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Tăng lên 3 rồi giảm về 1 trước khi đặt",
+    "passed": true,
+    "expected": "1.050.000đ -> 350.000đ",
+    "actual": "http://127.0.0.1:51144/orders"
+  }
+]

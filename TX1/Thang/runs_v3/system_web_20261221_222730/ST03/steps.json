@@ -1,0 +1,62 @@
+[
+  {
+    "step": 1,
+    "description": "Mở trang đăng nhập (khach_test)",
+    "url": "http://127.0.0.1:52774/login",
+    "screenshot": "step_01.png"
+  },
+  {
+    "step": 2,
+    "description": "Đăng nhập tài khoản khach_test",
+    "url": "http://127.0.0.1:52774/",
+    "screenshot": "step_02.png"
+  },
+  {
+    "step": 3,
+    "description": "Mở trang chủ danh mục hoa",
+    "url": "http://127.0.0.1:52774/",
+    "screenshot": "step_03.png"
+  },
+  {
+    "step": 4,
+    "description": "Nhấn Thêm vào giỏ sản phẩm ID 1",
+    "url": "http://127.0.0.1:52774/",
+    "screenshot": "step_04.png"
+  },
+  {
+    "step": 5,
+    "description": "Mở trang giỏ hàng",
+    "url": "http://127.0.0.1:52774/cart",
+    "screenshot": "step_05.png"
+  },
+  {
+    "step": 6,
+    "description": "Cập nhật số lượng ID 1 thành 3",
+    "url": "http://127.0.0.1:52774/cart",
+    "screenshot": "step_06.png"
+  },
+  {
+    "step": 7,
+    "description": "Mở trang giỏ hàng",
+    "url": "http://127.0.0.1:52774/cart",
+    "screenshot": "step_07.png"
+  },
+  {
+    "step": 8,
+    "description": "Cập nhật số lượng ID 1 thành 1",
+    "url": "http://127.0.0.1:52774/cart",
+    "screenshot": "step_08.png"
+  },
+  {
+    "step": 9,
+    "description": "Mở trang Xác nhận đặt hàng (/checkout)",
+    "url": "http://127.0.0.1:52774/checkout",
+    "screenshot": "step_09.png"
+  },
+  {
+    "step": 10,
+    "description": "Gửi biểu mẫu đặt hàng (SĐT='0912345678')",
+    "url": "http://127.0.0.1:52774/orders",
+    "screenshot": "step_10.png"
+  }
+]

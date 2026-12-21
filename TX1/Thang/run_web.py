@@ -92,16 +92,79 @@ class IsolatedWebServer:
 class BrowserHarness:
     """Điều khiển Chrome, ghi nhận từng bước thao tác và hiển thị thẻ kết luận minh chứng."""
 
-    def __init__(self, driver, server: IsolatedWebServer, case_dir: Path, delay: float):
+    def __init__(self, driver, server: IsolatedWebServer, case_dir: Path, delay: float, case_label: str):
         self.driver = driver
         self.server = server
         self.case_dir = case_dir
+        self.case_label = case_label
         self.delay = delay
         self.steps = []
         self.checks = []
 
+    def indicate(self, element, action):
+        self.driver.execute_script("""
+const [el, verb] = arguments;
+el.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+const rect = el.getBoundingClientRect();
+document.getElementById('tx1-action-guide')?.remove();
+const host = document.createElement('div');
+host.id = 'tx1-action-guide';
+host.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;';
+document.body.appendChild(host);
+const root = host.attachShadow({mode:'open'});
+const ring = document.createElement('div');
+ring.style.cssText = 'position:absolute;border:4px solid #d44800;border-radius:6px;box-shadow:0 0 0 3px white;box-sizing:border-box;';
+Object.assign(ring.style,{left:(rect.left-4)+'px',top:(rect.top-4)+'px',width:(rect.width+8)+'px',height:(rect.height+8)+'px'});
+const tag = document.createElement('div');
+tag.style.cssText = 'position:absolute;background:#8d2900;color:white;padding:6px 10px;border-radius:5px;font:bold 16px/1.35 Segoe UI,Arial,sans-serif;max-width:90vw;';
+const fields = {username:'Tên đăng nhập',password:'Mật khẩu',quantity:'Số lượng',receiver:'Người nhận',phone:'Số điện thoại',address:'Địa chỉ',name:'Tên sản phẩm',price:'Giá',image_url:'Đường dẫn ảnh',description:'Mô tả'};
+tag.textContent = verb + ' · ' + (fields[el.name] || el.innerText?.trim() || el.getAttribute('aria-label') || el.name || 'Nút');
+root.append(ring, tag);
+tag.style.left = Math.max(4,Math.min(rect.left,innerWidth-tag.offsetWidth-4))+'px';
+tag.style.top = (rect.top > tag.offsetHeight+12 ? rect.top-tag.offsetHeight-8 : Math.min(rect.bottom+8,innerHeight-tag.offsetHeight-4))+'px';
+const caption = document.getElementById('tx1-step-caption');
+if (caption) caption.style.visibility = 'hidden';
+        """, element, action)
+        if self.delay > 0:
+            time.sleep(self.delay)
+
+    def click(self, element):
+        self.indicate(element, "Sắp bấm")
+        element.click()
+
+    def enter(self, element, value):
+        self.indicate(element, "Sắp nhập")
+        element.clear()
+        element.send_keys(value)
+
     def step(self, action_desc: str):
         idx = len(self.steps) + 1
+        label = f"{self.case_label} · Bước {idx}"
+        print(f"{label} | {action_desc}", flush=True)
+        # Keep the caption outside the shop text inspected by Selenium.
+        self.driver.execute_script("""
+            document.getElementById('tx1-action-guide')?.remove();
+            let frame = document.getElementById('tx1-step-caption');
+            if (!frame) {
+                frame = document.createElement('iframe');
+                frame.id = 'tx1-step-caption';
+                frame.title = 'Tiến trình kiểm thử';
+                frame.style.cssText = 'position:fixed;top:68px;right:16px;width:min(360px,85vw);'
+                    + 'border:0;border-radius:10px;pointer-events:none;z-index:999998;';
+                document.body.appendChild(frame);
+            }
+            frame.style.visibility = 'visible';
+            const doc = frame.contentDocument;
+            const body = doc.body;
+            body.style.cssText = 'margin:0;padding:12px;background:#123c50;color:white;'
+                + 'font:15px/1.45 Segoe UI,Arial,sans-serif;';
+            const heading = doc.createElement('strong');
+            heading.textContent = arguments[0];
+            const description = doc.createElement('div');
+            description.textContent = arguments[1];
+            body.replaceChildren(heading, description);
+            frame.style.height = body.offsetHeight + 'px';
+        """, label, action_desc)
         if self.delay > 0:
             time.sleep(self.delay)
         snap_name = f"step_{idx:02d}.png"
@@ -129,11 +192,9 @@ class BrowserHarness:
         self.open("/login", f"Mở trang đăng nhập ({username})")
         u = self.driver.find_element(By.NAME, "username")
         p = self.driver.find_element(By.NAME, "password")
-        u.clear()
-        u.send_keys(username)
-        p.clear()
-        p.send_keys(password)
-        self.driver.find_element(By.CSS_SELECTOR, "form button[type='submit']").click()
+        self.enter(u, username)
+        self.enter(p, password)
+        self.click(self.driver.find_element(By.CSS_SELECTOR, "form button[type='submit']"))
         self.step(f"Đăng nhập tài khoản {username}")
 
     def logout(self):
@@ -142,7 +203,7 @@ class BrowserHarness:
     def add_product_from_home(self, product_id: int):
         self.open("/", "Mở trang chủ danh mục hoa")
         form = self.driver.find_element(By.CSS_SELECTOR, f"form[action='/cart/add/{product_id}']")
-        form.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+        self.click(form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
         self.step(f"Nhấn Thêm vào giỏ sản phẩm ID {product_id}")
 
     def update_cart_qty(self, product_id: int, qty: int):
@@ -150,14 +211,14 @@ class BrowserHarness:
         form = self.driver.find_element(By.CSS_SELECTOR, f"form[action='/update_cart/{product_id}']")
         inp = form.find_element(By.NAME, "quantity")
         self.driver.execute_script("arguments[0].removeAttribute('min'); arguments[0].value = '';", inp)
-        inp.send_keys(str(qty))
-        form.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+        self.enter(inp, str(qty))
+        self.click(form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
         self.step(f"Cập nhật số lượng ID {product_id} thành {qty}")
 
     def remove_cart_item(self, product_id: int):
         self.open("/cart", "Mở trang giỏ hàng để xóa sản phẩm")
         form = self.driver.find_element(By.CSS_SELECTOR, f"form[action='/cart/remove/{product_id}']")
-        form.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+        self.click(form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
         self.step(f"Xóa sản phẩm ID {product_id} khỏi giỏ")
 
     def fill_and_submit_checkout(self, receiver: str, phone: str, address: str, bypass_html5: bool = False):
@@ -169,13 +230,10 @@ class BrowserHarness:
         r_el = self.driver.find_element(By.NAME, "receiver")
         p_el = self.driver.find_element(By.NAME, "phone")
         a_el = self.driver.find_element(By.NAME, "address")
-        r_el.clear()
-        r_el.send_keys(receiver)
-        p_el.clear()
-        p_el.send_keys(phone)
-        a_el.clear()
-        a_el.send_keys(address)
-        self.driver.find_element(By.CSS_SELECTOR, ".form-box form button[type='submit']").click()
+        self.enter(r_el, receiver)
+        self.enter(p_el, phone)
+        self.enter(a_el, address)
+        self.click(self.driver.find_element(By.CSS_SELECTOR, ".form-box form button[type='submit']"))
         self.step(f"Gửi biểu mẫu đặt hàng (SĐT='{phone}')")
 
     def nav_cart_text(self) -> str:
@@ -210,6 +268,7 @@ class BrowserHarness:
             f"{extra_html}</div>"
         )
         self.driver.execute_script(
+            "document.getElementById('tx1-step-caption')?.remove();"
             "const old=document.getElementById('tx1-result-banner'); if(old) old.remove();"
             "document.body.insertAdjacentHTML('beforeend', arguments[0]);",
             card_html,
@@ -328,9 +387,9 @@ def web_st06(h: BrowserHarness):
     redirected_login = "/login" in h.driver.current_url
     u = h.driver.find_element(By.NAME, "username")
     p = h.driver.find_element(By.NAME, "password")
-    u.send_keys("khach_test")
-    p.send_keys("123456")
-    h.driver.find_element(By.CSS_SELECTOR, "form button[type='submit']").click()
+    h.enter(u, "khach_test")
+    h.enter(p, "123456")
+    h.click(h.driver.find_element(By.CSS_SELECTOR, "form button[type='submit']"))
     h.step("Đăng nhập và giữ nguyên giỏ hàng cũ")
     h.fill_and_submit_checkout("Nguoi nhan test", "0912345678", "Ha Noi")
     body = h.driver.find_element(By.TAG_NAME, "body").text
@@ -356,7 +415,7 @@ def web_st08(h: BrowserHarness):
     h.open("/checkout", "Mở trang checkout thử bỏ trống SĐT")
     p_el = h.driver.find_element(By.NAME, "phone")
     is_req = p_el.get_attribute("required") is not None
-    h.driver.find_element(By.CSS_SELECTOR, ".form-box form button[type='submit']").click()
+    h.click(h.driver.find_element(By.CSS_SELECTOR, ".form-box form button[type='submit']"))
     h.step("Trình duyệt chặn gửi biểu mẫu khi bỏ trống SĐT (HTML5 required)")
     still_checkout = "/checkout" in h.driver.current_url
     h.fill_and_submit_checkout("Nguoi nhan test", "0912345678", "Ha Noi")
@@ -392,11 +451,11 @@ def web_st11(h: BrowserHarness):
     h.login("admin")
     h.open("/admin/products", "Admin mở trang Quản lý hoa")
     form = h.driver.find_element(By.CSS_SELECTOR, "form[action='/admin/products/add']")
-    form.find_element(By.NAME, "name").send_keys("Hoa kiem thu ST11")
-    form.find_element(By.NAME, "price").send_keys("150000")
-    form.find_element(By.NAME, "image_url").send_keys("/static/placeholder.svg")
-    form.find_element(By.NAME, "description").send_keys("Hoa moi them")
-    form.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+    h.enter(form.find_element(By.NAME, "name"), "Hoa kiem thu ST11")
+    h.enter(form.find_element(By.NAME, "price"), "150000")
+    h.enter(form.find_element(By.NAME, "image_url"), "/static/placeholder.svg")
+    h.enter(form.find_element(By.NAME, "description"), "Hoa moi them")
+    h.click(form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
     h.step("Admin thêm hoa mới giá 150.000đ")
     new_rows = h.server.query_all("SELECT id FROM products WHERE name = 'Hoa kiem thu ST11'")
     new_id = new_rows[0]["id"]
@@ -414,11 +473,9 @@ def web_st12(h: BrowserHarness):
     h.open("/admin/products/edit/1", "Admin mở trang sửa sản phẩm ID 1")
     n_el = h.driver.find_element(By.NAME, "name")
     p_el = h.driver.find_element(By.NAME, "price")
-    n_el.clear()
-    n_el.send_keys("Hong vang test")
-    p_el.clear()
-    p_el.send_keys("500000")
-    h.driver.find_element(By.CSS_SELECTOR, "form button[type='submit']").click()
+    h.enter(n_el, "Hong vang test")
+    h.enter(p_el, "500000")
+    h.click(h.driver.find_element(By.CSS_SELECTOR, "form button[type='submit']"))
     h.step("Admin lưu tên mới 'Hong vang test', giá 500.000đ")
     h.logout()
     h.login("khach_test")
@@ -435,7 +492,7 @@ def web_st13(h: BrowserHarness):
     h.open("/admin/products", "Admin mở trang Quản lý hoa")
     del_form = h.driver.find_element(By.CSS_SELECTOR, "form[action='/admin/products/delete/1']")
     h.driver.execute_script("arguments[0].removeAttribute('onsubmit');", del_form)
-    del_form.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+    h.click(del_form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
     h.step("Admin xóa Hoa hồng đỏ (ID 1)")
     h.logout()
     h.open("/", "Khách mở trang chủ kiểm tra danh mục sau khi xóa")
@@ -546,7 +603,7 @@ def main():
         try:
             with IsolatedWebServer(cid) as srv:
                 driver = build_driver(args.headless)
-                harness = BrowserHarness(driver, srv, case_dir, args.delay)
+                harness = BrowserHarness(driver, srv, case_dir, args.delay, f"Ca {idx}/{total} · {cid} · {title}")
                 checkpoint, fail_note = fn(harness)
                 passed = all(c["passed"] for c in harness.checks) and len(harness.checks) > 0
                 harness.show_banner(cid, title, idx, total, checkpoint, passed, fail_note)

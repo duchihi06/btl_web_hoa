@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Chặn /checkout khi giỏ trống, chuyển về /cart",
+    "passed": true,
+    "expected": "/cart + thông báo giỏ trống + 0 đơn",
+    "actual": "url=http://127.0.0.1:62505/cart, flashes=['Giỏ hàng đang trống.']"
+  }
+]

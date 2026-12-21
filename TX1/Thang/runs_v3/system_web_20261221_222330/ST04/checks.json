@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Xóa Hoa hồng đỏ, đặt Hoa hướng dương 280.000đ",
+    "passed": true,
+    "expected": "Đơn 280.000đ không có Hoa hồng đỏ",
+    "actual": "http://127.0.0.1:57080/orders"
+  }
+]
