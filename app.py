@@ -423,9 +423,6 @@ def update_order_status(id):
     flash(f"Đã cập nhật đơn hàng thành {new_status}", "success")
     return redirect(url_for("admin_orders"))
 
-# ==========================================================
-# BỔ SUNG RESTFUL API PHỤC VỤ KIỂM THỬ TX2 (NHÓM 18)
-# ==========================================================
 
 # 1. API Lấy danh sách hoa & Tìm kiếm (GET /api/products)
 @app.route("/api/products", methods=["GET"])
@@ -492,7 +489,7 @@ def api_create_order():
     receiver = str(data.get("receiver") or "").strip()
     phone = str(data.get("phone") or "").strip()
     address = str(data.get("address") or "").strip()
-    items = data.get("items", [])  # Danh sách [{"product_id": 1, "quantity": 2}]
+    items = data.get("items", [])  
 
     if not receiver or not phone or not address or not isinstance(items, list) or not items:
         return jsonify({"status": "error", "message": "Thiếu thông tin người nhận hoặc danh sách sản phẩm"}), 400

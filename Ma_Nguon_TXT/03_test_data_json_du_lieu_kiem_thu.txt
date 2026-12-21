@@ -1,0 +1,139 @@
+{
+  "valid_products_search": [
+    {
+      "keyword": "",
+      "expected_min_count": 6,
+      "description": "Truy vấn toàn bộ danh sách sản phẩm hoa (không truyền từ khóa)"
+    },
+    {
+      "keyword": "Hoa",
+      "expected_min_count": 6,
+      "description": "Tìm kiếm sản phẩm hoa theo từ khóa chung 'Hoa'"
+    },
+    {
+      "keyword": "hồng",
+      "expected_min_count": 1,
+      "description": "Tìm kiếm sản phẩm hoa theo từ khóa cụ thể 'hồng'"
+    }
+  ],
+  "invalid_logins": [
+    {
+      "case_name": "Sai mat khau (401 Unauthorized)",
+      "payload": {"username": "auto_user", "password": "wrong_password_123"},
+      "expected_status": 401,
+      "expected_msg": "Sai tên đăng nhập hoặc mật khẩu"
+    },
+    {
+      "case_name": "Tai khoan khong ton tai (401 Unauthorized)",
+      "payload": {"username": "user_khong_ton_tai_999", "password": "123456"},
+      "expected_status": 401,
+      "expected_msg": "Sai tên đăng nhập hoặc mật khẩu"
+    },
+    {
+      "case_name": "Bo trong username (400 Bad Request)",
+      "payload": {"username": "", "password": "123456"},
+      "expected_status": 400,
+      "expected_msg": "Vui lòng nhập đầy đủ username và password"
+    },
+    {
+      "case_name": "Bo trong password (400 Bad Request)",
+      "payload": {"username": "auto_user", "password": "   "},
+      "expected_status": 400,
+      "expected_msg": "Vui lòng nhập đầy đủ username và password"
+    }
+  ],
+  "invalid_orders": [
+    {
+      "case_name": "Bo trong ten nguoi nhan",
+      "payload": {
+        "receiver": "",
+        "phone": "0987654321",
+        "address": "Hà Nội",
+        "items": [{"product_id": 1, "quantity": 1}]
+      },
+      "expected_status": 400,
+      "expected_msg": "Thiếu thông tin người nhận hoặc danh sách sản phẩm"
+    },
+    {
+      "case_name": "So dien thoai sai dinh dang chu cai",
+      "payload": {
+        "receiver": "Vũ Minh Đức",
+        "phone": "0987abcxyz",
+        "address": "Hà Nội",
+        "items": [{"product_id": 1, "quantity": 1}]
+      },
+      "expected_status": 400,
+      "expected_msg": "Số điện thoại không hợp lệ"
+    },
+    {
+      "case_name": "So dien thoai qua ngan (duoi 9 chu so)",
+      "payload": {
+        "receiver": "Vũ Minh Đức",
+        "phone": "09876",
+        "address": "Hà Nội",
+        "items": [{"product_id": 1, "quantity": 1}]
+      },
+      "expected_status": 400,
+      "expected_msg": "Số điện thoại không hợp lệ"
+    },
+    {
+      "case_name": "So luong hoa am (-5)",
+      "payload": {
+        "receiver": "Vũ Minh Đức",
+        "phone": "0987654321",
+        "address": "Hà Nội",
+        "items": [{"product_id": 1, "quantity": -5}]
+      },
+      "expected_status": 400,
+      "expected_msg": "Số lượng sản phẩm phải là số nguyên dương"
+    },
+    {
+      "case_name": "So luong hoa bang 0",
+      "payload": {
+        "receiver": "Vũ Minh Đức",
+        "phone": "0987654321",
+        "address": "Hà Nội",
+        "items": [{"product_id": 1, "quantity": 0}]
+      },
+      "expected_status": 400,
+      "expected_msg": "Số lượng sản phẩm phải là số nguyên dương"
+    },
+    {
+      "case_name": "San pham khong ton tai (ID 99999)",
+      "payload": {
+        "receiver": "Vũ Minh Đức",
+        "phone": "0987654321",
+        "address": "Hà Nội",
+        "items": [{"product_id": 99999, "quantity": 1}]
+      },
+      "expected_status": 404,
+      "expected_msg": "không tồn tại"
+    }
+  ],
+  "bug_hunting_cases": [
+    {
+      "bug_id": "BUG_API_01",
+      "description": "Stored XSS qua trường receiver trong POST /api/orders (API không lọc thẻ <script> trước khi lưu vào SQLite)",
+      "xss_receiver_payload": "<script>alert('XSS_API_TX2')</script>"
+    },
+    {
+      "bug_id": "BUG_API_02",
+      "description": "Sai tiền tố đầu số điện thoại Việt Nam (0000000000 đủ 10 chữ số nhưng không bắt đầu bằng 03, 05, 07, 08, 09)",
+      "invalid_prefix_phone": "0000000000"
+    },
+    {
+      "bug_id": "BUG_API_03",
+      "description": "Gộp trùng product_id trong cùng 1 đơn hàng và kiểm soát giới hạn tồn kho tối đa (đặt 10.000 bó hoa vượt tồn kho thực tế)",
+      "excessive_quantity": 10000
+    },
+    {
+      "bug_id": "BUG_API_04",
+      "description": "Admin thêm sản phẩm hoa trùng lặp hoàn toàn tên đã có và giá bán lẻ quá nhỏ (1 VNĐ) không hợp lệ trong thực tế",
+      "duplicate_product": {"name": "Hoa hồng đỏ", "price": 1, "description": "Test trùng tên và giá 1 đồng"}
+    },
+    {
+      "bug_id": "BUG_API_05",
+      "description": "Vi phạm máy trạng thái đơn hàng (State Machine): Đơn hàng đã ở trạng thái kết thúc 'Đã giao' nhưng vẫn bị chuyển ngược về 'Đã hủy' hoặc 'Chờ xử lý'"
+    }
+  ]
+}

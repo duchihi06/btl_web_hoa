@@ -13,6 +13,7 @@ cho toàn bộ 18 Test Case (TC01 -> TC18) của hàm checkout().
 """
 import json
 import os
+import sys
 import sqlite3
 import threading
 import time
@@ -20,6 +21,10 @@ import pytest
 from werkzeug.serving import make_server
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 import app as my_app
 from app import app, init_db
