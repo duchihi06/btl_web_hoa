@@ -9,8 +9,13 @@ Tuân thủ nghiêm ngặt quy tắc bài kiểm tra TX1:
 - Mỗi test case hoàn toàn độc lập, không phụ thuộc thứ tự chạy.
 """
 import os
+import sys
 import sqlite3
 import pytest
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
 
 import app as my_app
 from app import app, init_db

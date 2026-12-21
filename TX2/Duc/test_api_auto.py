@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import os
+import sys
 import json
 import time
 import socket
@@ -9,12 +10,16 @@ import pytest
 import requests
 from werkzeug.security import generate_password_hash
 
+SCRIPT_DIR = os.path.abspath(os.path.dirname(__file__))
+ROOT_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 import app as flask_app_module
 
-BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 BASE_URL = "http://127.0.0.1:5000"
-DB_PATH = os.path.join(BASE_DIR, "shop.db")
-DATA_PATH = os.path.join(BASE_DIR, "test_data.json")
+DB_PATH = flask_app_module.DB_PATH
+DATA_PATH = os.path.join(SCRIPT_DIR, "test_data.json")
 
 # Đọc dữ liệu kiểm thử từ file JSON bên ngoài (Data-Driven Testing)
 with open(DATA_PATH, "r", encoding="utf-8") as f:

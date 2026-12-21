@@ -1,0 +1,97 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- D:\KTPM\btl_web_hoa\btl_web_hoa\venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.6', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'cov': '7.1.0', 'html': '4.2.0', 'metadata': '3.1.1'}, 'JAVA_HOME': 'C:\\PROGRA~1\\ECLIPS~1\\JDK-17~1.101'}
+rootdir: d:\KTPM\btl_web_hoa\btl_web_hoa
+configfile: pytest.ini
+plugins: cov-7.1.0, html-4.2.0, metadata-3.1.1
+collecting ... collected 25 items
+
+test_api_auto.py::test_01_get_products_data_driven[search_q_ALL] PASSED  [  4%]
+test_api_auto.py::test_01_get_products_data_driven[search_q_Hoa] PASSED  [  8%]
+test_api_auto.py::test_01_get_products_data_driven[search_q_h\u1ed3ng] PASSED [ 12%]
+test_api_auto.py::test_02_get_existing_product_detail PASSED             [ 16%]
+test_api_auto.py::test_03_get_nonexistent_product PASSED                 [ 20%]
+test_api_auto.py::test_04_login_success_and_session_cookie PASSED        [ 24%]
+test_api_auto.py::test_05_login_negative_data_driven[Sai mat khau (401 Unauthorized)] PASSED [ 28%]
+test_api_auto.py::test_05_login_negative_data_driven[Tai khoan khong ton tai (401 Unauthorized)] PASSED [ 32%]
+test_api_auto.py::test_05_login_negative_data_driven[Bo trong username (400 Bad Request)] PASSED [ 36%]
+test_api_auto.py::test_05_login_negative_data_driven[Bo trong password (400 Bad Request)] PASSED [ 40%]
+test_api_auto.py::test_06_create_order_unauthorized_without_login PASSED [ 44%]
+test_api_auto.py::test_07_create_order_negative_data_driven[Bo trong ten nguoi nhan] PASSED [ 48%]
+test_api_auto.py::test_07_create_order_negative_data_driven[So dien thoai sai dinh dang chu cai] PASSED [ 52%]
+test_api_auto.py::test_07_create_order_negative_data_driven[So dien thoai qua ngan (duoi 9 chu so)] PASSED [ 56%]
+test_api_auto.py::test_07_create_order_negative_data_driven[So luong hoa am (-5)] PASSED [ 60%]
+test_api_auto.py::test_07_create_order_negative_data_driven[So luong hoa bang 0] PASSED [ 64%]
+test_api_auto.py::test_07_create_order_negative_data_driven[San pham khong ton tai (ID 99999)] PASSED [ 68%]
+test_api_auto.py::test_08_customer_access_admin_api_forbidden PASSED     [ 72%]
+test_api_auto.py::test_09_admin_update_order_invalid_status PASSED       [ 76%]
+test_api_auto.py::test_10_chained_end_to_end_order_workflow PASSED       [ 80%]
+test_api_auto.py::test_11_bug_stored_xss_in_api_create_order FAILED      [ 84%]
+test_api_auto.py::test_12_bug_invalid_vietnam_phone_prefix_accepted FAILED [ 88%]
+test_api_auto.py::test_13_bug_order_excessive_quantity_without_stock_limit FAILED [ 92%]
+test_api_auto.py::test_14_bug_admin_add_duplicate_product_with_1_vnd_price FAILED [ 96%]
+test_api_auto.py::test_15_bug_order_status_revert_from_delivered_to_cancelled FAILED [100%]
+
+================================== FAILURES ===================================
+_________________ test_11_bug_stored_xss_in_api_create_order __________________
+test_api_auto.py:342: in test_11_bug_stored_xss_in_api_create_order
+    assert res.status_code == 400, (
+E   AssertionError: LỖI BẢO MẬT (BUG_API_01): API POST /api/orders không chặn mã độc Stored XSS '<script>alert('XSS_API_TX2')</script>', vẫn trả về mã 201 và lưu thẳng thẻ <script> vào CSDL!
+E   assert 201 == 400
+E    +  where 201 = <Response [201]>.status_code
+----------------------------- Captured log setup ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:30] "POST /api/login HTTP/1.1" 200 -
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:30] "POST /api/orders HTTP/1.1" 201 -
+______________ test_12_bug_invalid_vietnam_phone_prefix_accepted ______________
+test_api_auto.py:369: in test_12_bug_invalid_vietnam_phone_prefix_accepted
+    assert res.status_code == 400, (
+E   AssertionError: LỖI NGHIỆP VỤ (BUG_API_02): API POST /api/orders chấp nhận số điện thoại không có thật '0000000000' (trả về 201 thay vì 400 Bad Request)!
+E   assert 201 == 400
+E    +  where 201 = <Response [201]>.status_code
+----------------------------- Captured log setup ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:31] "POST /api/login HTTP/1.1" 200 -
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:31] "POST /api/orders HTTP/1.1" 201 -
+__________ test_13_bug_order_excessive_quantity_without_stock_limit ___________
+test_api_auto.py:396: in test_13_bug_order_excessive_quantity_without_stock_limit
+    assert res.status_code == 400, (
+E   AssertionError: LỖI NGHIỆP VỤ (BUG_API_03): API POST /api/orders không kiểm tra giới hạn tồn kho/số lượng tối đa, cho phép đặt 10000 bó hoa trong 1 đơn (trả về 201, total=3500000000 VNĐ)!
+E   assert 201 == 400
+E    +  where 201 = <Response [201]>.status_code
+----------------------------- Captured log setup ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:31] "POST /api/login HTTP/1.1" 200 -
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:31] "POST /api/orders HTTP/1.1" 201 -
+__________ test_14_bug_admin_add_duplicate_product_with_1_vnd_price ___________
+test_api_auto.py:415: in test_14_bug_admin_add_duplicate_product_with_1_vnd_price
+    assert res.status_code == 400, (
+E   AssertionError: LỖI DỮ LIỆU (BUG_API_04): API POST /api/admin/products cho phép thêm sản phẩm trùng tên 'Hoa hồng đỏ' với giá bán 1 VNĐ (trả về 201 thay vì 400 Bad Request)!
+E   assert 201 == 400
+E    +  where 201 = <Response [201]>.status_code
+----------------------------- Captured log setup ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:32] "POST /api/login HTTP/1.1" 200 -
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:32] "POST /api/admin/products HTTP/1.1" 201 -
+_________ test_15_bug_order_status_revert_from_delivered_to_cancelled _________
+test_api_auto.py:457: in test_15_bug_order_status_revert_from_delivered_to_cancelled
+    assert res_revert.status_code == 400, (
+E   AssertionError: LỖI LOGIC TRẠNG THÁI (BUG_API_05): Đơn hàng #43 đã ở trạng thái 'Đã giao' nhưng API PUT vẫn cho phép chuyển ngược về 'Đã hủy' (trả về 200 thay vì 400 Bad Request)!
+E   assert 200 == 400
+E    +  where 200 = <Response [200]>.status_code
+----------------------------- Captured log setup ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:32] "POST /api/login HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:32] "POST /api/login HTTP/1.1" 200 -
+------------------------------ Captured log call ------------------------------
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:32] "POST /api/orders HTTP/1.1" 201 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:32] "PUT /api/admin/orders/43 HTTP/1.1" 200 -
+INFO     werkzeug:_internal.py:97 127.0.0.1 - - [28/Nov/2026 22:12:32] "PUT /api/admin/orders/43 HTTP/1.1" 200 -
+- Generated html report: file:///d:/KTPM/btl_web_hoa/btl_web_hoa/report_tx2.html -
+=========================== short test summary info ===========================
+FAILED test_api_auto.py::test_11_bug_stored_xss_in_api_create_order - Asserti...
+FAILED test_api_auto.py::test_12_bug_invalid_vietnam_phone_prefix_accepted - ...
+FAILED test_api_auto.py::test_13_bug_order_excessive_quantity_without_stock_limit
+FAILED test_api_auto.py::test_14_bug_admin_add_duplicate_product_with_1_vnd_price
+FAILED test_api_auto.py::test_15_bug_order_status_revert_from_delivered_to_cancelled
+======================== 5 failed, 20 passed in 8.43s =========================
